@@ -242,7 +242,7 @@ public class ZmanimFormatter {
 		
 		long hours = absDuration.toHours();
 		long minutes = absDuration.toMinutes() % 60;
-		long seconds = absDuration.toSeconds() % 60;
+		long seconds = absDuration.getSeconds() % 60; // not toSeconds(): Java 9, and only Android 12 (API 31) and newer have it
 		long milliseconds = absDuration.toMillis() % 1000;
 		sb.append(this.hourNF.format(hours));
 		sb.append(":");
