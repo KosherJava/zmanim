@@ -307,7 +307,7 @@ public class ZmanimCalendar extends AstronomicalCalendar {
 	/**
 	 * Returns <em>alos</em> (dawn) based on the time when the sun is {@link #ZENITH_16_POINT_1 16.1°} below the eastern {@link
 	 * AstronomicalCalendar#GEOMETRIC_ZENITH} before {@link #getSunrise() sunrise}. This is based on the calculation that the time
-	 * between dawn and sunrise (and sunset to nightfall) is 72 minutes, the time that is takes to walk 4 <a href=
+	 * between dawn and sunrise (and sunset to nightfall) is 72 minutes, the time that it takes to walk 4 <a href=
 	 * "https://en.wikipedia.org/wiki/Biblical_mile">mil</a> at 18 minutes a mil (<a href="https://en.wikipedia.org/wiki/Maimonides"
 	 * >Rambam</a> and others). The sun's position below the horizon 72 minutes before {@link #getSunrise() sunrise} in Jerusalem on
 	 * the <a href="https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox / equilux</a> is
@@ -605,7 +605,7 @@ public class ZmanimCalendar extends AstronomicalCalendar {
 	 * 
 	 * @return the {@code Instant} representing 72 minutes after sunset. If the calculation can't be
 	 *         computed such as in the Arctic Circle where there is at least one day a year where the sun does not rise,
-	 *         and one where it does not set, a {@code null} will be returned See detailed explanation on top of the
+	 *         and one where it does not set, a {@code null} will be returned. See detailed explanation on top of the
 	 *         {@link AstronomicalCalendar} documentation.
 	 * @see ComprehensiveZmanimCalendar#getTzais16Point1Degrees()
 	 */
@@ -831,7 +831,7 @@ public class ZmanimCalendar extends AstronomicalCalendar {
 	 * #getShaahZmanis72Minutes() <em>shaos zmaniyos</em>} (solar hours) after {@link #getAlos72Minutes()}, according to the
 	 * <em><a href="https://en.wikipedia.org/wiki/Avraham_Gombiner">Magen Avraham (MGA)</a></em>. The day is calculated
 	 * from 72 minutes before {@link #getSunriseBasedOnElevationSetting()} to 72 minutes after {@link
-	 * #getSunsetBasedOnElevationSetting()}. The use of elevation depends on the {@link #isUseElevation()} setting).
+	 * #getSunsetBasedOnElevationSetting()}. The use of elevation depends on the {@link #isUseElevation()} setting.
 	 * 
 	 * @return the {@code Instant} of the latest <em>zman tfila</em>. If the calculation can't be computed such as in
 	 *         the Arctic Circle where there is at least one day a year where the sun does not rise, and one where it
@@ -911,7 +911,7 @@ public class ZmanimCalendar extends AstronomicalCalendar {
 	}
 
 	/**
-	 * This method returns the latest <em>mincha gedola</em>,the earliest time one can pray <em>mincha</em> that is 6.5 *
+	 * This method returns the latest <em>mincha gedola</em>, the earliest time one can pray <em>mincha</em> that is 6.5 *
 	 * {@link #getShaahZmanisGRA() <em>shaos zmaniyos</em>} (solar hours) after {@link #getSunrise() sunrise} or
 	 * {@link #getSeaLevelSunrise() sea level sunrise} (depending on the {@link #isUseElevation()} setting), according
 	 * to the <a href="https://en.wikipedia.org/wiki/Vilna_Gaon">GRA</a>. <em>Mincha gedola</em> is the earliest
