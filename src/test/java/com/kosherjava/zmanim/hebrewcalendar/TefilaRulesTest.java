@@ -81,5 +81,14 @@ public class TefilaRulesTest {
 		// not a holiday outside walled cities
 		assertTrue(rules.isTachanunRecitedShacharis(date));
 		assertTrue(rules.isTachanunRecitedMincha(date));
+
+		// part of Purim in walled cities
+		date.setIsMukafChoma(true);
+		assertFalse(rules.isTachanunRecitedShacharis(date));
+		assertFalse(rules.isTachanunRecitedMincha(date));
+
+		// Monday 17 Adar is a regular day again
+		date.plusDays(1);
+		assertTrue(rules.isTachanunRecitedShacharis(date));
 	}
 }
