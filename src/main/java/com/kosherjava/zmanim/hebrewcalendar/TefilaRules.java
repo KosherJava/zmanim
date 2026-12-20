@@ -187,7 +187,8 @@ public class TefilaRules {
 								|| day >= (!jewishCalendar.getInIsrael() && !tachanunRecited13SivanOutOfIsrael ? 14
 										: 13))))
 				&& !jewishCalendar.isErevYomTov() && (!jewishCalendar.isYomTov() || (jewishCalendar.isTaanis()
-						&& (tachanunRecitedPesachSheni || holidayIndex != JewishCalendar.PESACH_SHENI)))
+						&& (tachanunRecitedPesachSheni || holidayIndex != JewishCalendar.PESACH_SHENI))
+						|| holidayIndex == JewishCalendar.PURIM_MESHULASH)
 				&& (jewishCalendar.getInIsrael() || tachanunRecitedPesachSheni || tachanunRecited15IyarOutOfIsrael
 						|| jewishCalendar.getJewishMonth() != JewishDate.IYAR || day != 15)
 				&& holidayIndex != JewishCalendar.TISHA_BEAV && !jewishCalendar.isIsruChag()

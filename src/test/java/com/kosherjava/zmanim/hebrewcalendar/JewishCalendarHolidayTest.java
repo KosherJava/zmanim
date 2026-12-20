@@ -19,6 +19,8 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.Calendar;
 
 import org.junit.Test;
 
@@ -74,6 +76,48 @@ public class JewishCalendarHolidayTest {
 		// In a leap year Purim falls in Adar II, so Adar (I) 14 is not Purim.
 		date.setJewishDate(5784, JewishDate.ADAR, 14);
 		assertFalse(date.isPurim());
+	}
+
+	@Test
+	public void purimMeshulash() {
+		HebrewDateFormatter formatter = new HebrewDateFormatter();
+		HebrewDateFormatter hebrew = new HebrewDateFormatter();
+		hebrew.setHebrewFormat(true);
+		// Sunday 16 Adar after Shushan Purim on Shabbos, in regular years (5781, 5785, 5805) and 16 Adar II in a leap
+		// year (5768)
+		LocalDate[] dates = {LocalDate.of(2021, 2, 28), LocalDate.of(2025, 3, 16), LocalDate.of(2045, 3, 5),
+				LocalDate.of(2008, 3, 23)};
+		for (LocalDate localDate : dates) {
+			JewishCalendar date = new JewishCalendar(localDate);
+			assertEquals(16, date.getJewishDayOfMonth());
+			assertEquals(JewishCalendar.PURIM_MESHULASH, date.getYomTovIndex());
+			assertTrue(date.isPurimMeshulash());
+			assertFalse(date.isPurim());
+			assertEquals("Purim Meshulash", formatter.formatYomTov(date));
+			assertEquals("פורים משולש", hebrew.formatYomTov(date));
+			date.setIsMukafChoma(true);
+			assertTrue(date.isPurimMeshulash());
+			assertFalse(date.isPurim());
+
+			date.minusDays(1); // Shushan Purim on Shabbos
+			assertEquals(JewishCalendar.SHUSHAN_PURIM, date.getYomTovIndex());
+			assertTrue(date.isPurim());
+			assertFalse(date.isPurimMeshulash());
+		}
+		assertEquals(JewishDate.ADAR_II, new JewishCalendar(LocalDate.of(2008, 3, 23)).getJewishMonth());
+
+		// 16 Adar II that is not a Sunday (5784)
+		JewishCalendar date = new JewishCalendar(5784, JewishDate.ADAR_II, 16);
+		assertFalse(date.isPurimMeshulash());
+		assertEquals(-1, date.getYomTovIndex());
+		// Sunday 16 Adar I of a leap year is not Purim Meshulash (5784: Shushan Purim Katan is on Shabbos)
+		date = new JewishCalendar(5784, JewishDate.ADAR, 16);
+		assertEquals(Calendar.SUNDAY, date.getDayOfWeek());
+		assertFalse(date.isPurimMeshulash());
+
+		// a holiday list set before Purim Meshulash was added is formatted as no holiday instead of throwing
+		formatter.setTransliteratedHolidayList(Arrays.copyOf(formatter.getTransliteratedHolidayList(), 36));
+		assertEquals("", formatter.formatYomTov(new JewishCalendar(LocalDate.of(2025, 3, 16))));
 	}
 
 	@Test
