@@ -194,7 +194,7 @@ public class AstronomicalCalendar implements Cloneable {
 	 * degree to account for 34 arcminutes of refraction and 16 arcminutes for the sun's radius for a total of {@link
 	 * AstronomicalCalculator#adjustZenith(double, double, LocalDate) 90.83333°}. See documentation for the specific implementation of the
 	 * {@link AstronomicalCalculator} that you are using.
-	 * Note: In certain cases the calculates sunset will occur before sunrise. This will typically happen when a time zone other than
+	 * Note: In certain cases the calculated sunset will occur before sunrise. This will typically happen when a time zone other than
 	 * the local timezone is used (calculating Los Angeles sunset using a GMT time zone for example). In this case the sunset date
 	 * will be incremented to the following date.
 	 * @todo update documentation for solar radius changes.
@@ -441,7 +441,7 @@ public class AstronomicalCalendar implements Cloneable {
 	 * href="https://en.wikipedia.org/wiki/Meridian_%28astronomy%29">celestial meridian</a>. The calculations used by this class
 	 * depend on the {@link AstronomicalCalculator} used. If this calendar instance is {@link #setAstronomicalCalculator(
 	 * AstronomicalCalculator)} is set to use the {@link com.kosherjava.zmanim.util.NOAACalculator} (the default) it will calculate
-	 * astronomical noon. If the calendar instance is  to use the {@link com.kosherjava.zmanim.util.SunTimesCalculator}, that does
+	 * astronomical noon. If the calendar instance is set to use the {@link com.kosherjava.zmanim.util.SunTimesCalculator}, that does
 	 * not have code to calculate astronomical noon, the sun transit is calculated as halfway between sea level sunrise and sea level
 	 * sunset, which can be slightly off the real transit time due to changes in declination (the lengthening or shortening day). See
 	 * <a href="https://kosherjava.com/2020/07/02/definition-of-chatzos/">The Definition of Chatzos</a> for details on the proper
@@ -469,7 +469,7 @@ public class AstronomicalCalendar implements Cloneable {
 	 * <a href="https://en.wikipedia.org/wiki/Nadir">nadir</a>. The calculations used by this class depend on the {@link
 	 * AstronomicalCalculator} used. If this calendar instance is {@link #setAstronomicalCalculator(AstronomicalCalculator) set} to
 	 * use the {@link com.kosherjava.zmanim.util.NOAACalculator} (the default) it will calculate astronomical midnight. If the
-	 * calendar instance is to use the {@link com.kosherjava.zmanim.util.SunTimesCalculator USNO Calculator}, that does not have code
+	 * calendar instance is set to use the {@link com.kosherjava.zmanim.util.SunTimesCalculator USNO Calculator}, that does not have code
 	 * to calculate astronomical noon, midnight is calculated as 12 hours after halfway between sea level sunrise and sea level sunset
 	 * of that day. This can be slightly off the real transit time due to changes in declination (the lengthening or shortening day).
 	 * See <a href="https://kosherjava.com/2020/07/02/definition-of-chatzos/">The Definition of Chatzos</a> for details on the proper
