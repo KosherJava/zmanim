@@ -17,7 +17,6 @@
 package com.kosherjava.zmanim.hebrewcalendar;
 
 import java.time.LocalDate;
-import java.time.YearMonth;
 import java.time.ZonedDateTime;
 
 /**
@@ -293,34 +292,17 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
 	private int gregorianAbsDate;
 
 	/**
-	 * Returns the number of days in a given month in a given year and month.
-	 *
-	 * @param year the year (only impacts February)
-	 * @param month the month. As with other cases in this class, this is 1-based, not zero-based.
-	 * @return the number of days in the month in the given year
+	 * The absolute date of 1970-01-01, the epoch day 0 of {@link LocalDate#toEpochDay()}.
 	 */
-	private static int getLastDayOfGregorianMonth(int year, int month) {
-	 	return YearMonth.of(year, month).lengthOfMonth();
-	}
+	private static final int ABS_DATE_OF_EPOCH_DAY_0 = 719163;
 
 	/**
-	 * Computes the Gregorian date from the absolute date. ND+ER
+	 * Computes the Gregorian date from the absolute date.
 	 * @param absDate the absolute date
 	 * @return the {@code LocalDate}.
 	 */
 	private static LocalDate absDateToDate(int absDate) {
-	 	int year = Math.floorDiv(absDate, 366); // Search forward year by year from approximate year
-	 	while (absDate >= gregorianDateToAbsDate(year + 1, 1, 1)) {
-	 	 	year++;
-	 	}
-
-	 	int month = 1; // Search forward month by month from January
-	 	while (absDate > gregorianDateToAbsDate(year, month, getLastDayOfGregorianMonth(year, month))) {
-	 	 	month++;
-	 	}
-
-	 	int dayOfMonth = absDate - gregorianDateToAbsDate(year, month, 1) + 1;
-	 	return LocalDate.of(year, month, dayOfMonth);
+	 	return LocalDate.ofEpochDay((long) absDate - ABS_DATE_OF_EPOCH_DAY_0);
 	}
 
 	/**
@@ -333,27 +315,14 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
 	}
 
 	/**
-	 * Computes the absolute date from a Gregorian date. ND+ER
+	 * Computes the absolute date (days since January 1, 0001 of the Gregorian calendar) of a Gregorian date.
 	 *
-	 * @param year the Gregorian year
-	 * @param month the Gregorian month. Unlike the Java Calendar where January has the value of 0,This expects a 1 for January
-	 * @param dayOfMonth the day of the month (1st, 2nd, etc...)
-     * @return the absolute Gregorian day
-     */
-    private static int gregorianDateToAbsDate(int year, int month, int dayOfMonth) {
-        int absDate = dayOfMonth;
-        for (int m = month - 1; m > 0; m--) {
-            absDate += getLastDayOfGregorianMonth(year, m); // days in prior months of the year
-        }
-
-        int y = year - 1;
-        // Floor division, so that year 0, a leap year, gets its leap day
-		return (absDate // days this year
-				+ 365 * y // days in previous years ignoring leap days
-                + Math.floorDiv(y, 4) // Julian leap days before this year
-                - Math.floorDiv(y, 100) // minus prior century years
-                + Math.floorDiv(y, 400)); // plus prior years divisible by 400
-    }
+	 * @param localDate the Gregorian date
+	 * @return the absolute Gregorian day
+	 */
+	private static int gregorianDateToAbsDate(LocalDate localDate) {
+		return Math.toIntExact(localDate.toEpochDay() + ABS_DATE_OF_EPOCH_DAY_0);
+	}
 
     /**
      * Returns if the year is a Jewish leap year. Years 3, 6, 8, 11, 14, 17 and 19 in the 19-year cycle are leap years.
@@ -400,51 +369,76 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
      *         <em>chalakim</em> after sunset on Sunday evening).
      */
     public static int getJewishCalendarElapsedDays(int year) {
-        long chalakimSince = getChalakimSinceMoladTohu(year, TISHREI);
-        int moladDay = (int) (chalakimSince / CHALAKIM_PER_DAY);
-        int moladParts = (int) (chalakimSince - moladDay * CHALAKIM_PER_DAY);
-        // delay Rosh Hashana for the 4 dechiyos
-        return addDechiyos(year, moladDay, moladParts);
+        // Ben Joffe's year_to_rd(), see the comment below this method. Java's int arithmetic wraps like the
+        // unsigned 32-bit arithmetic of the original, so only the divisions, remainders and comparisons need care.
+        // Metonic cycle (235 months per 19 years)
+        int m = year * 235 + SHIFT_M;
+        int month = (int) ((Integer.toUnsignedLong(m) * 1808407283L) >>> 35); // m / 19, unsigned
+        int monthRemainder = m - 19 * month;
+        // Chalakim cycle: the excess chalakim of each month above 29 days, less whole weeks every 2^16 months
+        int monthHigh = month >>> 16;
+        int d = month * MONTH_EXCESS_CHALAKIM - monthHigh * (WEEKS_PER_2_16_MONTHS_IN_DAYS * (int) CHALAKIM_PER_DAY);
+        int dayOfMolad = Integer.divideUnsigned(d, (int) CHALAKIM_PER_DAY);
+        int partsOfMolad = Integer.remainderUnsigned(d, (int) CHALAKIM_PER_DAY);
+        // Day of the week of the molad, Monday = 0 to Sunday = 6, as (month + dayOfMolad) % 7
+        int weekday = ((month + dayOfMolad) * 613566757) >>> 29;
+        // The dechiyos. Molad Zaken (the molad at noon or later) and Lo ADU Rosh (Rosh Hashana can't be on Sunday,
+        // Wednesday or Friday) are built into the shifted epoch: a molad from noon on is counted from the next day, so
+        // the weekday is Wednesday, Friday or Sunday (2, 4 or 6) exactly when Rosh Hashana is postponed a day. GaTRaD (a
+        // Tuesday molad of a regular year at 9 hours 204 chalakim or later) and BeTuTaKPaT (a Monday molad after a leap
+        // year at 15 hours 589 chalakim or later) postpone a Tuesday molad by 2 days and a Monday molad by 1. As the day
+        // here starts at noon, 6 hours more are added to these limits.
+        int mondayPostponement = (monthRemainder < 7 && partsOfMolad >= 23269) ? 1 : 0; // BeTuTaKPaT
+        int tuesdayPostponement = (monthRemainder < 12 && partsOfMolad >= 16404) ? 2 : 0; // GaTRaD
+        int postponement;
+        if (weekday > 1) {
+            postponement = 1 - (weekday % 2); // Lo ADU Rosh
+        } else {
+            postponement = weekday != 0 ? tuesdayPostponement : mondayPostponement;
+        }
+        return month * 29 + monthHigh * WEEKS_PER_2_16_MONTHS_IN_DAYS + dayOfMolad - SHIFT_D + postponement;
     }
 
-    /**
-     * Adds the 4 dechiyos for <em>molad</em> Tishrei. These are:
-     * <ol>
-     * <li><em>Lo ADU Rosh</em> - Rosh Hashana can't fall on a Sunday, Wednesday or Friday. If the <em>molad</em> fell on one
-     * of these days, Rosh Hashana is delayed to the following day.</li>
-     * <li><em>Molad Zaken</em> - If the <em>molad</em> of Tishrei falls after 12 noon, Rosh Hashana is delayed to the following
-     * day. If the following day is <em>ADU</em>, it will be delayed an additional day.</li>
-     * <li><em>GaTRaD</em> - If on a non leap year the <em>molad</em> of Tishrei falls on a Tuesday (Ga) on or after 9 hours
-     * (<em>T</em>) and (<em>RaD</em> 204 <em>chalakim</em> it is delayed till Thursday (one day delay, plus one day for
-     * <em>Lo ADU Rosh</em>)</li>
-     * <li><em>BeTuTaKPaT</em> - if the year following a leap year falls on a Monday (<em>Be</em>) on or after 15 hours
-     * (<em>Tu</em>) and 589 <em>chalakim</em> (<em>TaKPaT</em>) it is delayed till Tuesday</li>
-     * </ol>
-     *
-     * @param year the year
-     * @param moladDay the <em>molad</em> day
-     * @param moladParts the <em>molad</em> parts
-     * @return the number of elapsed days in the JewishCalendar adjusted for the 4 dechiyos.
+    /*
+     * The Jewish date is converted to and from the absolute date with Ben Joffe's algorithm described in
+     * https://www.benjoffe.com/fast-hebrew-date (MIT License, Copyright (c) 2026 Ben Joffe,
+     * https://github.com/benjoffe/fast-world-calendars). It calculates the start of a year in constant time from the
+     * molad, with the dechiyos built into the arithmetic, finds the year of a date from one estimate that is corrected by
+     * at most one year, and the month and day of the year from one multiplication. The previous implementation searched
+     * for the year, and then the month, one at a time from an approximation, calculating the start of the year from the
+     * molad each time.
      */
-    private static int addDechiyos(int year, int moladDay, int moladParts) {
-        int roshHashanaDay = moladDay; // if no dechiyos
-        // delay Rosh Hashana for the dechiyos of the Molad - new moon 1 - Molad Zaken, 2- GaTRaD 3- BeTuTaKPaT
-        if ((moladParts >= 19440) // Dechiya of Molad Zaken - molad is >= midday (18 hours * 1080 chalakim)
-                || (((moladDay % 7) == 2) // start Dechiya of GaTRaD - Ga = is a Tuesday
-                && (moladParts >= 9924) // TRaD = 9 hours, 204 parts or later (9 * 1080 + 204)
-                && !isJewishLeapYear(year)) // of a non-leap year - end Dechiya of GaTRaD
-                || (((moladDay % 7) == 1) // start Dechiya of BeTuTaKPaT - Be = is on a Monday
-                && (moladParts >= 16789) // TUTaKPaT part of BeTuTaKPaT = 15 hours, 589 parts or later (15 * 1080 + 589)
-                && (isJewishLeapYear(year - 1)))) { // in a year following a leap year - end Dechiya of BeTuTaKPaT
-            roshHashanaDay += 1; // Then postpone Rosh HaShanah one day
-        }
-        // start 4th Dechiya - Lo ADU Rosh - Rosh Hashana can't occur on A- sunday, D- Wednesday, U - Friday
-        if (((roshHashanaDay % 7) == 0)// If Rosh HaShanah would occur on Sunday,
-                || ((roshHashanaDay % 7) == 3) // or Wednesday,
-                || ((roshHashanaDay % 7) == 5)) { // or Friday - end 4th Dechiya - Lo ADU Rosh
-            roshHashanaDay = roshHashanaDay + 1; // Then postpone it one (more) day
-        }
-        return roshHashanaDay;
+
+    /** The excess <em>chalakim</em> of a month above 29 days (12 hours and 793 <em>chalakim</em>). */
+    private static final int MONTH_EXCESS_CHALAKIM = 12 * 1080 + 793; // 13753
+
+    /** Whole weeks, in days, of the excess <em>chalakim</em> of 2^16 months. */
+    private static final int WEEKS_PER_2_16_MONTHS_IN_DAYS = (int) (((long) MONTH_EXCESS_CHALAKIM << 16) / (CHALAKIM_PER_DAY * 7) * 7); // 34769
+
+    /**
+     * The months and days (with the absolute date's offsets included) of an epoch shifted back by 423 cycles of
+     * 3,447,360 months and 5,358,031 days, to a year that starts on a Monday with a molad at the start of the day, so the
+     * arithmetic needs no other offsets and stays positive. The day shift is beyond the range of an int, and the
+     * arithmetic wraps.
+     */
+    private static final int SHIFT_M = 1887378 + 181440 * 19 * 47 * 9; // 1,460,120,658
+    private static final int SHIFT_D = (int) (2933804L + 5358031L * 47 * 9); // 2,269,380,917 wrapped to an int
+
+    /** A fixed-point multiplier that turns days into years: 2^40 * 19 * 25920 / (235 * 765433), rounded up. */
+    private static final long DAYS_TO_YEARS = ((19L * CHALAKIM_PER_DAY) << 40) / (235L * CHALAKIM_PER_MONTH) + 1;
+
+    /** The offset of the year estimate from the absolute date. */
+    private static final int YEAR_ESTIMATE_SHIFT = (int) (((347L - JEWISH_EPOCH - 1) * DAYS_TO_YEARS) >> 32);
+
+    /**
+     * Returns the day of the Jewish year (0 for Rosh Hashana) of an absolute date, as an unsigned value: a date before
+     * the year gives a value of at least 2^32 - 385.
+     * @param absDate the absolute date
+     * @param year the Jewish year
+     * @return the day of the year, 0 based
+     */
+    private static int getDayOfJewishYear(int absDate, int year) {
+        return absDate - (JEWISH_EPOCH + 1) - getJewishCalendarElapsedDays(year);
     }
 
     /**
@@ -677,23 +671,25 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
      */
     private synchronized void setAbsDate(int gregorianAbsDate) {
         this.gregorianAbsDate = gregorianAbsDate;
-        // Approximation from below
-        jewishYear = (gregorianAbsDate - JEWISH_EPOCH) / 366;
-        // Search forward for year from the approximation
-        while (gregorianAbsDate >= jewishDateToAbsDate(jewishYear + 1, TISHREI, 1)) {
-            jewishYear++;
+        // An estimate of the year that is never too late, and at most one year too early
+        int estimatedYear = ((int) ((long) gregorianAbsDate * DAYS_TO_YEARS >> 32) + YEAR_ESTIMATE_SHIFT) >> 8;
+        int dayOfYear = getDayOfJewishYear(gregorianAbsDate, estimatedYear);
+        int dayOfNextYear = getDayOfJewishYear(gregorianAbsDate, estimatedYear + 1);
+        boolean nextYear = Integer.compareUnsigned(dayOfNextYear, 385) < 0; // the estimate was a year early
+        int yearLength = dayOfYear - dayOfNextYear;
+        if (nextYear) {
+            dayOfYear = dayOfNextYear;
         }
-        // Search forward for month from either Tishri or Nissan.
-        if (gregorianAbsDate < jewishDateToAbsDate(jewishYear, NISSAN, 1)) {
-            jewishMonth = TISHREI;// Start at Tishri
-        } else {
-            jewishMonth = NISSAN;// Start at Nissan
-        }
-        while (gregorianAbsDate > jewishDateToAbsDate(jewishYear, jewishMonth, getDaysInJewishMonth())) {
-            jewishMonth++;
-        }
-        // Calculate the day by subtraction
-        jewishDay = gregorianAbsDate - jewishDateToAbsDate(jewishYear, jewishMonth, 1) + 1;
+        jewishYear = estimatedYear + (nextYear ? 1 : 0);
+        // The month (counting from Tishrei = 0) and day from the day of the year, with a fixed-point step of 2218 per day
+        // and an offset for the length of the year, before or after the 88th day (the end of Kislev or start of Teves)
+        int p = (yearLength * (dayOfYear < 88 ? 239 : 187)) & 0xFF;
+        int n = dayOfYear * 2218 + 62048 + p * 32;
+        int monthOfYear = n >>> 16; // 1 for Tishrei
+        jewishDay = (n & 0xFFFF) / 2218 + 1;
+        // convert from the month of the year (Tishrei = 1) to the month numbering of this class (Nissan = 1)
+        int lastMonth = getLastMonthOfJewishYear(jewishYear);
+        jewishMonth = monthOfYear + 6 <= lastMonth ? monthOfYear + 6 : monthOfYear + 6 - lastMonth;
 
         // day of week, with floorMod so that a date before January 1, 0001 gets the right day
         dayOfWeek = Math.floorMod(gregorianAbsDate, 7) + 1;
@@ -710,9 +706,17 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
      * @return the absolute date of the Jewish date.
      */
     private static int jewishDateToAbsDate(int year, int month, int dayOfMonth) {
-        int elapsed = getDaysSinceStartOfJewishYear(year, month, dayOfMonth);
+        int yearStart = getJewishCalendarElapsedDays(year);
+        int yearLength = getJewishCalendarElapsedDays(year + 1) - yearStart;
+        boolean leapYear = isJewishLeapYear(year);
+        int monthOfYear = getJewishMonthOfYear(year, month); // 1 for Tishrei
+        // days in the months before this one, if Cheshvan and Kislev are 29 and 30 days (a regular year)
+        int priorMonthDays = (monthOfYear * 945 - 926 + (leapYear ? 8 : 0)) / 32;
+        // -1, 0 or +1 for a short, regular or long year, which changes Cheshvan or Kislev
+        int kviah = yearLength - (leapYear ? 384 : 354);
+        int day = 5 - monthOfYear * 2 < kviah ? dayOfMonth + kviah : dayOfMonth;
         // add elapsed days this year + Days in prior years + Days elapsed before absolute year 1
-        return elapsed + getJewishCalendarElapsedDays(year) + JEWISH_EPOCH;
+        return JEWISH_EPOCH + yearStart + priorMonthDays + day;
     }
 
     /**
@@ -853,7 +857,7 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
      * @throws IllegalArgumentException if the date would fall prior to the year 1 AD
      */
     public void setGregorianDate(LocalDate localDate) {
-        int absDate = gregorianDateToAbsDate(localDate.getYear(),  localDate.getMonth().getValue(), localDate.getDayOfMonth());
+        int absDate = gregorianDateToAbsDate(localDate);
         if (absDate <= 0) {
             throw new IllegalArgumentException("Dates in the BC era are not supported");
         }
