@@ -302,20 +302,9 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
 	 * @return the {@code LocalDate}.
 	 */
 	private static LocalDate absDateToDate(int absDate) {
-	 	// Search forward year by year from an approximate year that is never after the correct one. Before January 1,
-	 	// 0001, absDate is negative, and dividing by 366 would round toward zero, to a year that may be too late.
-	 	int year = absDate > 0 ? Math.floorDiv(absDate, 366) : Math.floorDiv(absDate, 365);
-	 	while (absDate >= gregorianDateToAbsDate(year + 1, 1, 1)) {
-	 	 	year++;
-	 	}
-
-	 	int month = 1; // Search forward month by month from January
-	 	while (absDate > gregorianDateToAbsDate(year, month, getLastDayOfGregorianMonth(year, month))) {
-	 	 	month++;
-	 	}
-
-	 	int dayOfMonth = absDate - gregorianDateToAbsDate(year, month, 1) + 1;
-	 	return LocalDate.of(year, month, dayOfMonth);
+	 	// ofEpochDay also handles dates before January 1, 0001 (the proleptic Gregorian year 0 and earlier), such as the
+	 	// molad of an early year (see issue #307)
+	 	return LocalDate.ofEpochDay((long) absDate - ABS_DATE_OF_EPOCH_DAY_0);
 	}
 
 	/**
