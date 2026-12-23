@@ -72,4 +72,23 @@ public class TefilaRulesTest {
 		assertTrue(rules.isYaalehVeyavoRecited(date));
 		assertFalse(rules.isMizmorLesodaRecited(date));
 	}
+
+	@Test
+	public void purimMeshulash() {
+		JewishCalendar date = new JewishCalendar(LocalDate.of(2025, 3, 16)); // Sunday 16 Adar after Shushan Purim on Shabbos
+		assertTrue(date.isPurimMeshulash());
+
+		// not a holiday outside walled cities
+		assertTrue(rules.isTachanunRecitedShacharis(date));
+		assertTrue(rules.isTachanunRecitedMincha(date));
+
+		// part of Purim in walled cities
+		date.setIsMukafChoma(true);
+		assertFalse(rules.isTachanunRecitedShacharis(date));
+		assertFalse(rules.isTachanunRecitedMincha(date));
+
+		// Monday 17 Adar is a regular day again
+		date.plusDays(1);
+		assertTrue(rules.isTachanunRecitedShacharis(date));
+	}
 }

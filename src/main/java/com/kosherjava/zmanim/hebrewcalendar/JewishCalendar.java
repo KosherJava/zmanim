@@ -151,6 +151,16 @@ public class JewishCalendar extends JewishDate {
 	public static final int BEHAB = 37;
 
 	/**
+	 * <em>Purim Meshulash</em>, the Sunday 16th of Adar (or Adar II on leap years) after {@link #SHUSHAN_PURIM} falls on
+	 * <em>Shabbos</em>. In walled cities such as Yerushalayim, Purim is then spread over three days: the <em>Megillah</em>
+	 * is read and <em>matanos la'evyonim</em> are given on Friday, <em>Al Hanissim</em> is said on <em>Shabbos</em>, and
+	 * the <em>seudah</em> and <em>mishloach manos</em> are on Sunday. This is returned by {@link #getYomTovIndex()}
+	 * whether or not the location is a {@link #getIsMukafChoma() mukaf choma}.
+	 * @see #isPurimMeshulash()
+	 */
+	public static final int PURIM_MESHULASH = 38;
+
+	/**
 	 * Is the calendar set to Israel, where some holidays have different rules.
 	 * @see #getInIsrael()
 	 * @see #setInIsrael(boolean)
@@ -745,6 +755,9 @@ public class JewishCalendar extends JewishDate {
 				if (day == 15) {
 					return SHUSHAN_PURIM;
 				}
+				if (day == 16 && dayOfWeek == Calendar.SUNDAY) {
+					return PURIM_MESHULASH;
+				}
 			} else { // else if a leap year
 				if (day == 14) {
 					return PURIM_KATAN;
@@ -765,6 +778,9 @@ public class JewishCalendar extends JewishDate {
 			}
 			if (day == 15) {
 				return SHUSHAN_PURIM;
+			}
+			if (day == 16 && dayOfWeek == Calendar.SUNDAY) {
+				return PURIM_MESHULASH;
 			}
 			break;
 		}
@@ -1167,6 +1183,17 @@ public class JewishCalendar extends JewishDate {
 		} else {
 			return getYomTovIndex() == PURIM;
 		}
+	}
+
+	/**
+	 * Returns if the day is <em>Purim Meshulash</em>, the Sunday 16th of Adar (or Adar II on leap years) after
+	 * <em>Shushan Purim</em> falls on <em>Shabbos</em>. This is returned regardless of {@link #getIsMukafChoma()}, and
+	 * {@link #isPurim()} returns false on this day.
+	 * @return if the day is <em>Purim Meshulash</em>
+	 * @see #PURIM_MESHULASH
+	 */
+	public boolean isPurimMeshulash() {
+		return getYomTovIndex() == PURIM_MESHULASH;
 	}
 
 	/**

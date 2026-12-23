@@ -170,6 +170,8 @@ public class TefilaRules {
 	 * @see #isTachanunRecitedShivasYemeiHamiluim()
 	 * @see #isTachanunRecitedWeekOfPurim()
 	 * @see #isTachanunRecitedWeekOfHod()
+	 * @todo <em>Tachanun</em> is not recited on {@link JewishCalendar#PURIM_MESHULASH <em>Purim Meshulash</em>} in a
+	 *       {@link JewishCalendar#getIsMukafChoma() mukaf choma}. This may be changed or removed in the future.
 	 */
 	public boolean isTachanunRecitedShacharis(JewishCalendar jewishCalendar) {
 		int holidayIndex = jewishCalendar.getYomTovIndex();
@@ -187,7 +189,8 @@ public class TefilaRules {
 								|| day >= (!jewishCalendar.getInIsrael() && !tachanunRecited13SivanOutOfIsrael ? 14
 										: 13))))
 				&& !jewishCalendar.isErevYomTov() && (!jewishCalendar.isYomTov() || (jewishCalendar.isTaanis()
-						&& (tachanunRecitedPesachSheni || holidayIndex != JewishCalendar.PESACH_SHENI)))
+						&& (tachanunRecitedPesachSheni || holidayIndex != JewishCalendar.PESACH_SHENI))
+						|| (holidayIndex == JewishCalendar.PURIM_MESHULASH && !jewishCalendar.getIsMukafChoma()))
 				&& (jewishCalendar.getInIsrael() || tachanunRecitedPesachSheni || tachanunRecited15IyarOutOfIsrael
 						|| jewishCalendar.getJewishMonth() != JewishDate.IYAR || day != 15)
 				&& holidayIndex != JewishCalendar.TISHA_BEAV && !jewishCalendar.isIsruChag()

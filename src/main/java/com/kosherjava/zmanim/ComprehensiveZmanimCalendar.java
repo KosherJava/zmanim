@@ -584,7 +584,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * runs from dawn to dusk. Dawn for this calculation is 120 minutes before sunrise and dusk is 120 minutes after sunset. This day
 	 * is split into 12 equal parts with each part being a <em>shaah zmanis</em>. Since <em>zmanim</em> that use this method are
 	 * extremely late or early and at a point when the sky is a long time past the 18° point where the darkest point is reached,
-	 * <em>zmanim</em> that use this should only be used <em>lechumra</em> only, such as delaying the start of nighttime
+	 * <em>zmanim</em> that use this should only be used <em>lechumra</em>, such as delaying the start of nighttime
 	 * <em>mitzvos</em>.
 	 * 
 	 * @return the {@code Duration} of a <em>shaah zmanis</em>. If the calculation can't be computed such as inin the Arctic
@@ -618,10 +618,10 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	}
 
 	/**
-	 * This method should be used <em>lechumra</em> only and returns the time of <em>plag hamincha</em> based on sunrise being 120
+	 * This method should be used <em>lechumra</em> only and returns the time of <em>plag hamincha</em> based on <em>alos</em> being 120
 	 * minutes <em>zmaniyos</em> or 1/6th of the day before sunrise. This is calculated as 10.75 hours after {@link
 	 * #getAlos120Zmanis() dawn}. The formula used is 10.75 * {@link #getShaahZmanis120MinutesZmanis()} after {@link
-	 * #getAlos120Zmanis() dawn}. Since the <em>zman</em> based on an extremely early <em>alos</em> and a very late <em>tzais</em>,
+	 * #getAlos120Zmanis() dawn}. Since the <em>zman</em> is based on an extremely early <em>alos</em> and a very late <em>tzais</em>,
 	 * it should only be used <em>lechumra</em>.
 	 * 
 	 * @deprecated This method should be used <em>lechumra</em> only since it returns a very late time (often after <em>shkiah</em>),
@@ -642,9 +642,9 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	}
 
 	/**
-	 * {@summary This method <em>plag hamincha</em> according to the Magen Avraham with the day starting at {@link
-	 * #getAlos120Minutes()}. It should be used <em>lechumra</em> only}. This is calculated as 10.75 * {@link
-	 * #getShaahZmanis120Minutes()} after {@link #getAlos120Minutes()}. Since the <em>zman</em> based on an extremely early
+	 * {@summary This method returns <em>plag hamincha</em> according to the Magen Avraham with the day starting at {@link
+	 * #getAlos120Minutes()}. It should be used <em>lechumra</em> only. This is calculated as 10.75 * {@link
+	 * #getShaahZmanis120Minutes()} after {@link #getAlos120Minutes()}. Since the <em>zman</em> is based on an extremely early
 	 * <em>alos</em> and a very late <em>tzais</em>, it returns a very late time (often after <em>shkiah</em> and can result in
 	 * <em>chillul Shabbos</em> etc.) and should only be used <em>lechumra</em>.
 	 * 
@@ -676,7 +676,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * "https://hebrewbooks.org/pdfpager.aspx?req=1142&pgnum=216">Ch. 173</a> where the questioner quoting the <a href=
 	 * "https://en.wikipedia.org/wiki/Eliezer_ben_Nathan">Ra'avan</a> is of the opinion that the time to walk a mil is 15 minutes (5
 	 * mil in a little over an hour). There are many who believe that there is a <em>ta'us sofer</em> (scribe's error) in the Ra'avan,
-	 * and it should 4 mil in a little over an hour, or an 18-minute mil. Time based offset calculations are based on the opinions
+	 * and it should be 4 mil in a little over an hour, or an 18-minute mil. Time based offset calculations are based on the opinions
 	 * that the time of the <em>neshef</em> (time between dawn and sunrise) does not vary by the time of year or location but purely
 	 * depends on the time it takes to walk the distance of 4* mil. {@link #getTzaisGeonim9Point75Degrees()} is a related
 	 * <em>zman</em> that is a degree-based calculation
@@ -697,7 +697,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	/**
 	 * Method to return <em>alos</em> (dawn) calculated using 72 minutes <em>zmaniyos</em> or 1/10th of the day before sunrise. This
 	 * is based on an 18-minute <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a> so the
-	 * time for 4 mil is 72 minutes which is 1/10th of a day (12 * 60 = 720) based on the day being from {@link #getSeaLevelSunrise()}
+	 * time for 4 mil is 72 minutes which is 1/10th of a day (12 * 60 / 10 = 72) based on the day being from {@link #getSeaLevelSunrise()}
 	 * to {@link #getSeaLevelSunset() sea level sunset} or {@link #getSunrise()} to {@link #getSunset()} (depending on the
 	 * {@link #isUseElevation()} setting). The actual calculation is {@link #getSunriseBasedOnElevationSetting()} - ({@link
 	 * #getShaahZmanisGRA()} * 1.2). This calculation is used in the calendars published by the <a href=
@@ -731,7 +731,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * Method to return <em>alos</em> (dawn) calculated using 90 minutes <em>zmaniyos</em> or 1/8th of the day before {@link
 	 * #getSunrise()} or {@link #getSeaLevelSunrise()} (depending on the {@link #isUseElevation()} setting). This is based on a
 	 * 22.5-minute <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a> so the time for 4 mil is 90 minutes which is 1/8th
-	 * of a day (12 * 60) / 8 = 90. The actual calculation used is {@link #getSunriseBasedOnElevationSetting()} -
+	 * of a day (12 * 60 / 8 = 90). The actual calculation used is {@link #getSunriseBasedOnElevationSetting()} -
 	 * ({@link #getShaahZmanisGRA()} * 1.5).
 	 * 
 	 * @return the {@code Instant} representing the time. If the calculation can't be computed such as in the Arctic Circle where
@@ -747,8 +747,8 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * This method returns <em>alos</em> (dawn) calculated using 96 minutes <em>zmaniyos</em> or 1/7.5th of the day before {@link
 	 * #getSunriseBasedOnElevationSetting()} (depends on the {@link #isUseElevation()} setting). This is based on a 24-minute
 	 * <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a> so the time for 4 mil is 96 minutes which is 1/7.5th of a day
-	 * (12 * 60 / 7.5 = 96). The day is calculated from {@link #getSunriseBasedOnElevationSetting()} to to {@link
-	 * #getSunsetBasedOnElevationSetting()} (depends on the {@link #isUseElevation()}. The actual calculation used is {@link
+	 * (12 * 60 / 7.5 = 96). The day is calculated from {@link #getSunriseBasedOnElevationSetting()} to {@link
+	 * #getSunsetBasedOnElevationSetting()} (depends on the {@link #isUseElevation()} setting). The actual calculation used is {@link
 	 *  #getSunriseBasedOnElevationSetting()} - ({@link #getShaahZmanisGRA()} * 1.6).
 	 * 
 	 * @return the {@code Instant} representing the time. If the calculation can't be computed such as in the Arctic Circle where
@@ -800,12 +800,12 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	}
 
 	/**
-	 * This method should be used <em>lechumra</em> only and  method returns <em>alos</em> (dawn) calculated using
+	 * This method should be used <em>lechumra</em> only and  returns <em>alos</em> (dawn) calculated using
 	 * 120 minutes <em>zmaniyos</em> or 1/6th of the day before {@link #getSunriseBasedOnElevationSetting()} (depends on the {@link
 	 * #isUseElevation()} setting). This is based on a 24-minute <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a> so
 	 * the time for 5 mil is 120 minutes which is 1/6th of a day (12 * 60 / 6 = 120). The day is calculated from {@link
-	 * #getSunriseBasedOnElevationSetting()} to {@link #getSunsetBasedOnElevationSetting()} (depends on the {@link #isUseElevation()}.
-	 * The actual calculation used is {@link #getSunset()} - ({@link #getShaahZmanisGRA()} * 2). Since this time is extremely early,
+	 * #getSunriseBasedOnElevationSetting()} to {@link #getSunsetBasedOnElevationSetting()} (depends on the {@link #isUseElevation()}
+	 * setting). The actual calculation used is {@link #getSunset()} - ({@link #getShaahZmanisGRA()} * 2). Since this time is extremely early,
 	 * it should only be used <em>lechumra</em>, such as not eating after this time on a fast day, and not as the start time for
 	 * <em>mitzvos</em> that can only be performed during the day.
 	 * 
@@ -831,7 +831,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * This calculation is based on the position of the sun 120 minutes before sunrise in Jerusalem <a href=
 	 * "https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox / equilux</a>, which
 	 * calculates to 26° below {@link AstronomicalCalendar#GEOMETRIC_ZENITH}. Since this time is extremely early, it should
-	 * only be used <em>lechumra</em> only, such as not eating after this time on a fast day, and not as the start time for
+	 * only be used <em>lechumra</em>, such as not eating after this time on a fast day, and not as the start time for
 	 * <em>mitzvos</em> that can only be performed during the day.
 	 * 
 	 * @deprecated This method should be used <em>lechumra</em> only (such as stopping to eat at this time on a fast day),
@@ -990,7 +990,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * 
 	 * @return the {@code Instant} of <em>misheyakir</em>. If the calculation can't be computed such as
 	 *         northern and southern locations even south of the Arctic Circle and north of the Antarctic Circle where
-	 *         the sun may not reach low enough below the horizon for this calculation, a {@code null} will be returned
+	 *         the sun may not reach low enough below the horizon for this calculation, a {@code null} will be returned.
 	 *         See detailed explanation on top of the {@link AstronomicalCalendar} documentation.
 	 * @see #ZENITH_10_POINT_2
 	 */
@@ -1009,12 +1009,12 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * >Rabbi Yisroel Taplin</a> in <a href="https://www.worldcat.org/oclc/889556744">Zmanei Yisrael</a> (page 117) notes that
 	 * <a href="https://en.wikipedia.org/wiki/Yaakov_Kamenetsky">Rabbi Yaakov Kamenetsky</a> stated that it is not less than 36
 	 * minutes before sunrise (maybe it is 40 minutes). Sefer Yisrael Vehazmanim (p. 7) quotes the Tamar Yifrach in the name of the
-	 * <a href="https://en.wikipedia.org/wiki/Joel_Teitelbaum">Satmar Rov</a> that one should be stringent not consider
+	 * <a href="https://en.wikipedia.org/wiki/Joel_Teitelbaum">Satmar Rov</a> that one should be stringent and not consider
 	 * <em>misheyakir</em> before 36 minutes. This is also the accepted <a href="https://en.wikipedia.org/wiki/Minhag">minhag</a> in
 	 * <a href="https://en.wikipedia.org/wiki/Lakewood_Township,_New_Jersey">Lakewood</a> that is used in the <a href=
 	 * "https://en.wikipedia.org/wiki/Beth_Medrash_Govoha">Yeshiva</a>. This follows the opinion of <a href=
 	 * "https://en.wikipedia.org/wiki/Shmuel_Kamenetsky">Rabbi Shmuel Kamenetsky</a> who provided the time of 35/36 minutes, but did
-	 * not provide a degree-based time. Since this <em>zman</em> depends on the level of light, Rabbi Yaakov Shakow presented this
+	 * not provide a degree-based time. Since this <em>zman</em> depends on the level of light, Rabbi Yaakov Shakow presented these
 	 * degree-based calculations to Rabbi Shmuel Kamenetsky who agreed to them.
 	 * 
 	 * @return the {@code Instant} of <em>misheyakir</em>. If the calculation can't be computed such as
@@ -1037,7 +1037,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * 18</a>. This calculates to 9.5°. Also see <a href="https://en.wikipedia.org/wiki/Jacob_Isaac_Neiman">Rabbi Yaakov
 	 * Yitzchok Neiman</a> in Kovetz Eitz Chaim Vol. 9, p. 202 that the Vya'an Yosef did not want to rely on times earlier
 	 * than 45 minutes in New York. This <em>zman</em> is also used in the calendars published by Rabbi Hershel Edelstein.
-	 * As mentioned in Yisroel Vehazmanim, Rabbi Edelstein who was given the 45 minute <em>zman</em> by Rabbi Bick. The
+	 * As mentioned in Yisroel Vehazmanim, Rabbi Edelstein was given the 45 minute <em>zman</em> by Rabbi Bick. The
 	 * calendars published by the <em><a href="https://en.wikipedia.org/wiki/Mizrahi_Jews">Edot Hamizrach</a></em> communities
 	 * also use this <em>zman</em>. This also follows the opinion of <a href="https://en.wikipedia.org/wiki/Shmuel_Kamenetsky"
 	 * >Rabbi Shmuel Kamenetsky</a> who provided the time of 36 and 45 minutes, but did not provide a degree-based time. Since
@@ -1494,8 +1494,8 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * <a href="https://en.wikipedia.org/wiki/Avraham_Gombiner">Magen Avraham (MGA)</a> based on <em>alos</em> being {@link
 	 * #getAlos120Minutes()} before {@link #getSunrise()} . This time is 4 {@link #getShaahZmanis120Minutes()} after {@link
 	 * #getAlos120Minutes()} based on the opinion that the day is calculated from a {@link #getAlos120Minutes()}, 120 minutes before
-	 * sunrise to {@link #getTzais120Minutes()}, 120 minutes after sunset. This is an extremely early <em>zman</em> that is very
-	 * stringent <em>chumra</em>.
+	 * sunrise to {@link #getTzais120Minutes()}, 120 minutes after sunset. This is an extremely early <em>zman</em> that is a
+	 * very stringent <em>chumra</em>.
 	 * 
 	 * @return the {@code Instant} of the latest <em>zman tfila</em>. If the calculation can't be computed such
 	 *         as in the Arctic Circle where there is at least one day a year when the sun does not rise, and one where
@@ -1599,7 +1599,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * {@link #getMinchaGedolaGRA()}. This is calculated as 6.5 {@link #getShaahZmanis16Point1Degrees()} after <em>alos</em>. If
 	 * {@link #isUseAstronomicalChatzosForOtherZmanim()} is set to {@code true}, the calculation will be based on 0.5 {@link
 	 * #getHalfDayBasedShaahZmanis(Instant, Instant) half-day based <em>sha'ah zmanis</em>} between {@link #getChatzosHayom()} and
-	 * {@link #getAlos16Point1Degrees()} after {@link #getChatzosHayom()}.
+	 * {@link #getTzais16Point1Degrees()} after {@link #getChatzosHayom()}.
 	 * @return the {@code Instant} of the time of <em>mincha gedola</em>. If the calculation can't be computed such as
 	 *         northern and southern locations even south of the Arctic Circle and north of the Antarctic Circle where
 	 *         the sun  may not reach low enough below the horizon for this calculation, a {@code null} will be returned.
@@ -1847,8 +1847,8 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 
 	/**
 	 * This method should be used <em>lechumra</em> only and returns the time of <em>plag hamincha</em>. This is calculated as
-	 * 10.75 * {@link #getAlos96Zmanis()} after {@link #getAlos96Zmanis() dawn}. Since <em>plag</em> by this calculation can occur
-	 * after <em>shkiah</em>), it should only be used <em>lechumra</em>.
+	 * 10.75 * {@link #getShaahZmanis96MinutesZmanis()} after {@link #getAlos96Zmanis() dawn}. Since <em>plag</em> by this calculation can occur
+	 * after <em>shkiah</em>, it should only be used <em>lechumra</em>.
 	 * 
 	 * @deprecated This method should be used <em>lechumra</em> only since it returns a very late time (often after
 	 *         <em>shkiah</em>), and if used <em>lekula</em> can result in <em>chillul Shabbos</em> etc. There is no
@@ -1948,8 +1948,8 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	/**
 	 * This method should be used <em>lechumra</em> only and returns the time of <em>plag hamincha</em> based on the
 	 * opinion that the day starts at {@link #getAlos26Degrees()} and ends at {@link #getTzais26Degrees()}. This is calculated as
-	 * 10.75 * {@link #getShaahZmanis26Degrees()} after {@link #getAlos26Degrees()}. Since the <em>zman</em> based on an extremely
-	 * early <em>alos</em> and a very late <em>tzais</em>, it should only be used <em>lechumra</em>.
+	 * 10.75 * {@link #getShaahZmanis26Degrees()} after {@link #getAlos26Degrees()}. Since the <em>zman</em> is based on an
+	 * extremely early <em>alos</em> and a very late <em>tzais</em>, it should only be used <em>lechumra</em>.
 	 * 
 	 * @deprecated This method should be used <em>lechumra</em> only since it returns a very late time (often after <em>shkiah</em>),
 	 *         and if used <em>lekula</em> can result in <em>chillul Shabbos</em> etc. There is no current plan to remove this method
@@ -2030,7 +2030,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	/**
 	 * This method returns the time of <em>plag hamincha</em> (the earliest time that Shabbos can be started) based on the opinion of
 	 * <a href="https://en.wikipedia.org/wiki/Yaakov_Moshe_Hillel">Rabbi Yaakov Moshe Hillel</a> as published in the <em>luach</em>
-	 * of the Bais Horaah of Yeshivat Chevrat Ahavat Shalom that that <em>plag hamincha</em> is calculated as 1.25 * {@link
+	 * of the Bais Horaah of Yeshivat Chevrat Ahavat Shalom that <em>plag hamincha</em> is calculated as 1.25 * {@link
 	 * #getShaahZmanisAlos16Point1DegreesToTzaisGeonim3Point8Degrees} before {@link #getTzaisGeonim3Point8Degrees()}. Sources for an
 	 * asymmetrical day-based calculation can be seen in the documentation of
 	 * {@link #getSofZmanShmaAlos16Point1DegreesToTzaisGeonim7Point083Degrees}. If the calculated time is after sunset (on very short
@@ -2062,7 +2062,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * "https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox / equilux</a>,
 	 * which calculates to 13.24° below {@link AstronomicalCalendar#GEOMETRIC_ZENITH}.
 	 * NOTE: As per Yisrael Vehazmanim Vol. III page 1025, No. 50, a dip of slightly less than 13° should be used.
-	 * Calculations show that the proper dip to be 13.2456° (truncated to 13.24° that provides about 1.5 second
+	 * Calculations show the proper dip to be 13.2456° (truncated to 13.24° that provides about 1.5 second
 	 * earlier (<em>lechumra</em>) time) below the horizon at that time. This makes a difference of 1 minute and 10
 	 * seconds in Jerusalem during the Equinox, and 1 minute 29 seconds during the solstice as compared to the proper
 	 * 13.24° versus 13°. For NY during the solstice, the difference is 1 minute 56 seconds.
@@ -2156,10 +2156,10 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * "https://en.wikipedia.org/wiki/Eliezer_ben_Samuel">Yereim (Rabbi Eliezer of Metz)</a> calculated as the sun's
 	 * position 3.05° above the horizon <a href=
 	 * "https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox / equilux</a>,
-	 * its position 18 minutes or 3/4 of an 24-minute <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a> before sunset.
+	 * its position 18 minutes or 3/4 of a 24-minute <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a> before sunset.
 	 * According to the Yereim, <em>bain hashmashos</em> starts 3/4 of a mil before sunset and <em>tzais</em> or nightfall starts at
 	 * sunset. Note that <em>lechumra</em> (of about 14 seconds) a refraction value of 0.5166° as opposed to the traditional 0.566°
-	 * is used. This is more inline with the actual refraction in <em>Eretz Yisrael</em> and is brought down by <a href=
+	 * is used. This is more in line with the actual refraction in <em>Eretz Yisrael</em> and is brought down by <a href=
 	 * "http://beinenu.com/rabbis/%D7%94%D7%A8%D7%91-%D7%99%D7%93%D7%99%D7%93%D7%99%D7%94-%D7%9E%D7%A0%D7%AA">Rabbi Yedidya Manet</a>
 	 * in his <a href="https://www.nli.org.il/en/books/NNL_ALEPH002542826/NLI">Zmanei HaHalacha Lema'aseh</a> (p. 11). That is the
 	 * first source that I am aware of that calculates degree-based Yereim <em>zmanim</em>. The 0.5166° refraction is also used by
@@ -2168,7 +2168,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * <a href="https://kosherjava.com/2020/12/07/the-yereims-bein-hashmashos/">The Yereim's <em>Bain Hashmashos</em></a>.
 	 * 
 	 * @todo recalculate based on equinox/equilux
-	 * @return the {@code Instant} of the sun's position 3.05° minutes before sunset. If the calculation can't
+	 * @return the {@code Instant} of the sun's position 3.05° before sunset. If the calculation can't
 	 *         be computed such as in the Arctic Circle where there is at least one day a year when the sun does not
 	 *         rise, and one where it does not set, a {@code null} will be returned. See detailed explanation on
 	 *         top of the {@link AstronomicalCalendar} documentation.
@@ -2204,12 +2204,12 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * This method returns the beginning of <em>bain hashmashos</em> (twilight) according to the <a href=
 	 * "https://en.wikipedia.org/wiki/Eliezer_ben_Samuel">Yereim (Rabbi Eliezer of Metz)</a> calculated as the sun's position 2.8°
 	 * above the horizon <a href="https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox /
-	 * equilux</a>, its position 16.875 minutes or 3/4 of an 22.5-minute <a href="https://en.wikipedia.org/wiki/Biblical_mile"
+	 * equilux</a>, its position 16.875 minutes or 3/4 of a 22.5-minute <a href="https://en.wikipedia.org/wiki/Biblical_mile"
 	 * >mil</a> before sunset. According to the Yereim, <em>bain hashmashos</em> starts 3/4 of a mil before sunset and <em>tzais</em>
 	 * or nightfall starts at sunset. Details, including how the degrees were calculated can be seen in the documentation of
 	 * {@link #getBainHashmashosYereim3Point05Degrees()}.
 	 * 
-	 * @return the {@code Instant} of the sun's position 2.8° minutes before sunset. If the calculation can't
+	 * @return the {@code Instant} of the sun's position 2.8° before sunset. If the calculation can't
 	 *         be computed such as in the Arctic Circle where there is at least one day a year when the sun does not
 	 *         rise, and one where it does not set, a {@code null} will be returned. See detailed explanation on
 	 *         top of the {@link AstronomicalCalendar} documentation.
@@ -2250,7 +2250,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * 3/4 of a mil before sunset and <em>tzais</em> or nightfall starts at sunset. Details, including how the degrees were
 	 * calculated can be seen in the documentation of {@link #getBainHashmashosYereim3Point05Degrees()}.
 	 * 
-	 * @return the {@code Instant} of the sun's position 2.1° minutes before sunset. If the calculation can't be computed such as i
+	 * @return the {@code Instant} of the sun's position 2.1° before sunset. If the calculation can't be computed such as in
 	 *         the Arctic Circle where there is at least one day a year when the sun does not rise, and one where it does not set, a
 	 *         {@code null} will be returned. See detailed explanation on top of the {@link AstronomicalCalendar} documentation.
 	 * @see #ZENITH_MINUS_2_POINT_1
@@ -2268,10 +2268,10 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * sun 13.5 minutes after sunset, the time it takes to walk 3/4 of a <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a>
 	 * at 18 minutes a mil, or 13.5 minutes after sunset. The sun is 3.7° below {@link AstronomicalCalendar#GEOMETRIC_ZENITH} at this
 	 * time in Jerusalem <a href="https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox /
-	 * equilux</a>. This does not cover the 26.46 it takes to walk 49 amos (the <em>heref ayin</em> of <em>bain hashmashos</em> of
+	 * equilux</a>. This does not cover the 26.46 seconds it takes to walk 49 amos (the <em>heref ayin</em> of <em>bain hashmashos</em> of
 	 * Rav Yosi) at the pace of an 18-minute mil. Rabbi Yedidya Manet in his <a href=
 	 * "https://www.nli.org.il/en/books/NNL_ALEPH002542826/NLI">Zmanei HaHalacha Lema'aseh</a> (5th edition, vol. I page 36, no. 22)
-	 * lists 3.65° as the value for this <em>tzais</em>, however it is based on sunset calculated using a refreaction value of 31′
+	 * lists 3.65° as the value for this <em>tzais</em>, however it is based on sunset calculated using a refraction value of 31′
 	 * (arcminutes) or 0.516° (page 16) based on his calculations of the refraction value in Israel at the autumn equinox (something
 	 * he himself questions in vol II, page 36). Even for Israel, most consider that refraction value too low. Regardless, the dip for
 	 * <em>tzais</em> must be based on sunset using a specific refraction model (and solar radius), and this library currently uses a
@@ -2294,7 +2294,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * at {@link #ZENITH_3_POINT_7 3.8°} below {@link AstronomicalCalendar#GEOMETRIC_ZENITH} (90°), calculated as the position of the
 	 * sun 13.5 minutes after sunset, the time it takes to walk 3/4 of a <a href="https://en.wikipedia.org/wiki/Biblical_mile">mil</a>
 	 * at 18 minutes a mil, plus 30 seconds for the time it takes to walk 49 amos (the <em>heref ayin</em> of <em>bain hashmashos</em>
-	 * of Rav Yosi). With this being an 18-minutes mil, 49 amos would take 26.46, rounded to 30 seconds), for a total of 14 minutes
+	 * of Rav Yosi). With this being an 18-minute mil, 49 amos would take 26.46 seconds, rounded to 30 seconds), for a total of 14 minutes
 	 * after sunset. The sun is {@link #ZENITH_3_POINT_8 3.8°} below {@link AstronomicalCalendar#GEOMETRIC_ZENITH} at this time in
 	 * Jerusalem <a href="https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox / equilux</a>.
 	 * 
@@ -2322,7 +2322,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * seemingly rounded to 5.95°. Chabad calendars usually use the 6°-based {@link #getTzaisBaalHatanya()} that is built on this
 	 * same calculation. Rabbi Yedidya Manet in his <a href="https://www.nli.org.il/en/books/NNL_ALEPH002542826/NLI">Zmanei HaHalacha
 	 * Lema'aseh</a> (5th edition, vol. I page 36, no. 24) lists 5.88° as the value for this <em>tzais</em>, however it is based on
-	 * sunset calculated using a refreaction value of 31′ (arcminutes) or 0.516° (page 16) based on his calculations of the refraction
+	 * sunset calculated using a refraction value of 31′ (arcminutes) or 0.516° (page 16) based on his calculations of the refraction
 	 * value in Israel at the autumn equinox (something he himself questions in vol II, page 36). Even for Israel, most consider that
 	 * refraction value too low. Regardless, the dip for <em>tzais</em> must be based on sunset using a specific refraction model
 	 * (and solar radius), and this library currently uses a global average refraction value of 34′ (arcminutes) or 0.566°. Based on
@@ -2346,7 +2346,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * <em>bain hashmashos</em> of Rav Yosi) at the pace of a 24-minute mil. See {@link #getTzaisGeonim4Point8Degrees()} for a time
 	 * that covers the <em>heref ayin</em>. Rabbi Yedidya Manet in his <a href=
 	 * "https://www.nli.org.il/en/books/NNL_ALEPH002542826/NLI">Zmanei HaHalacha Lema'aseh</a> (5th edition, vol. I page 36, no. 24)
-	 * lists 4.61° as the value for this <em>tzais</em>, however it is based on sunset calculated using a refreaction value of 31′
+	 * lists 4.61° as the value for this <em>tzais</em>, however it is based on sunset calculated using a refraction value of 31′
 	 * (arcminutes) or 0.516° (page 16) based on his calculations of the refraction value in Israel at the autumn equinox (something
 	 * he himself questions in vol II, page 36). Even for Israel, most consider that refraction value too low. Regardless, the dip for
 	 * <em>tzais</em> must be based on sunset using a specific refraction model (and solar radius), and this library currently uses a
@@ -2373,9 +2373,9 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * "https://en.wikipedia.org/wiki/Biblical_mile">mil</a>, based on a 22.5-minute mil, or 16.875 minutes. It is the sun's position
 	 * at {@link #ZENITH_4_POINT_42 4.42°} below the western horizon. This is a very early <em>zman</em> and should not be relied on
 	 * without Rabbinical guidance. This does not cover the 33.07 seconds it takes to walk 49 amos (the <em>heref ayin</em> of
-	 * <em>bain hashmashos</em> of Rav Yosi) at the pace of a 22.5 minute-mil. Rabbi Yedidya Manet in his <a href=
+	 * <em>bain hashmashos</em> of Rav Yosi) at the pace of a 22.5-minute mil. Rabbi Yedidya Manet in his <a href=
 	 * "https://www.nli.org.il/en/books/NNL_ALEPH002542826/NLI">Zmanei HaHalacha Lema'aseh</a> (5th edition, vol. I page 36, no. 23)
-	 * lists 4.37° as the value for this <em>tzais</em>, however it is based on sunset calculated using a refreaction value of 31′
+	 * lists 4.37° as the value for this <em>tzais</em>, however it is based on sunset calculated using a refraction value of 31′
 	 * (arcminutes) or 0.516° (page 16) based on his calculations of the refraction value in Israel at the autumn equinox (something
 	 * he himself questions in vol II, page 36). Even for Israel, most consider that refraction value too low. Regardless, the dip for
 	 * <em>tzais</em> must be based on sunset using a specific refraction model (and solar radius), and this library currently uses a
@@ -2410,10 +2410,10 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * calculations in <a href="https://www.nli.org.il/en/items/NNL_ALEPH990022548970205171/NLI">Zmanei Hayom BaHalacha</a> p. 37.
 	 * At this point, 3 medium sized stars are visible to a non-expert with good vision with effort. An expert knowing where to
 	 * look can see the 3 medium stars as early as 15 minutes after sunset. This is explained in detail in Hazmanim Bahalacha vol
-	 * II, ch. 41, no. 6 (p. 372-373, ch. 47, no. 11-12 (p. 491-493) where it is clear that medium sized stars would be visible as
+	 * II, ch. 41, no. 6 (p. 372-373), ch. 47, no. 11-12 (p. 491-493) where it is clear that medium sized stars would be visible as
 	 * early as 14 minutes after sunset (13.5 minutes for 3/4 of an 18 minute Mil, plus 0.5 minutes for <em>bain Hashmashos</em>
 	 * of Rav Yosi) to an expert. See more details on this earlier <em>zman</em> at {@link #getTzaisGeonim3Point8Degrees()}.
-	 * This is an early <em>zman</em> for <em>tzais</em>and should not be relied on without Rabbinical guidance.
+	 * This is an early <em>zman</em> for <em>tzais</em> and should not be relied on without Rabbinical guidance.
 	 * 
 	 * @return the {@code Instant} representing the time when the sun is 4.8° below sea level. If the calculation can't be computed
 	 *         such as northern and southern locations even south of the Arctic Circle and north of the Antarctic Circle where the
@@ -2433,7 +2433,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * the summer solstice, this <em>zman</em>, calculations show that 30.75 minutes after <em>shkiah</em> computes to 6.45° below
 	 * {@link AstronomicalCalendar#GEOMETRIC_ZENITH}. This calculation is found in the <a href=
 	 * "https://hebrewbooks.org/pdfpager.aspx?req=50536&st=&pgnum=51">Birur Halacha Yoreh Deah 262</a> and it is the commonly used
-	 * <em>zman</em> in Israel. It is also used in the <a href="https://www.worldcat.org/oclc/243303103">Luach Itim Lebinah</a>. it
+	 * <em>zman</em> in Israel. It is also used in the <a href="https://www.worldcat.org/oclc/243303103">Luach Itim Lebinah</a>. It
 	 * should be noted that this differs from the 6.1° / 6.2° calculation for Rabbi Tucazinsky's time as calculated by the
 	 * Hazmanim Bahalacha Vol II chapter 50:7 (page 515). Calculations show that 6.45° at the equinox is 26.5 minutes after
 	 * <em>shkiah</em> <a href="https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox /
@@ -2452,8 +2452,8 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 
 	/**
 	 * This method returns the <em>tzais</em> (nightfall) based on the opinion of the <em>Geonim</em> calculated when the sun's
-	 * position {@link #ZENITH_7_POINT_083 7.083° (or 7° 5′}) below the western horizon. This is often referred to as 7° 5′ or 7° and
-	 * 5′ minutes. This calculation is based on the observation of 3 medium-sized stars by Dr. Baruch (Berthold) Cohn in his
+	 * position {@link #ZENITH_7_POINT_083 7.083° (or 7° 5′}) below the western horizon. This is often referred to as 7° 5′ or 7 degrees
+	 * and 5 minutes. This calculation is based on the observation of 3 medium-sized stars by Dr. Baruch (Berthold) Cohn in his
 	 * <em>luach</em> <a href="https://sammlungen.ub.uni-frankfurt.de/freimann/content/titleinfo/983088">Tabellen enthaltend die
 	 * Zeitangaben für den Beginn der Nacht und des Tages für die Breitengrade + 66 bis -38</a> published in Strasbourg, France in
 	 * 1899. This calendar was very popular in Europe, and many other calendars based their <em>tzais</em> time on it. <a href=
@@ -2461,9 +2461,9 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * >שו״ת מלמד להועיל</a> in an exchange of letters with Baruch Cohn in <a href=
 	 * "https://hebrewbooks.org/pdfpager.aspx?req=1053&st=&pgnum=37">Orach Chaim 30</a> agreed to this <em>zman</em> (page 36), as
 	 * did the שו״ת בני ציון and the <a href="https://hebrewbooks.org/67373">תנובת שדה</a>. It is very close to the time of the <a href=
-	 * "https://hebrewbooks.org/22044">מקור חסד</a> of the Sefer chasidim. It is close to the position of the sun 30 minutes after
+	 * "https://hebrewbooks.org/22044">מקור חסד</a> of the Sefer Chasidim. It is close to the position of the sun 30 minutes after
 	 * sunset in Jerusalem <a href="https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox /
-	 * equilux</a>, but not Exactly. The actual position of the sun 30 minutes after sunset in Jerusalem at the equilux is 7.205°
+	 * equilux</a>, but not exactly. The actual position of the sun 30 minutes after sunset in Jerusalem at the equilux is 7.205°
 	 * and 7.199° at the equinox. See Hazmanim Bahalacha vol 2, pages 520-521 for more details.
 	 * 
 	 * @return the {@code Instant} representing the time when the sun is 7.083° below sea level. If the calculation can't be
@@ -2482,14 +2482,14 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * position at this time computes to {@link #ZENITH_7_POINT_67 7.67°} below the western horizon. See <a href=
 	 * "https://hebrewbooks.org/pdfpager.aspx?req=921&pgnum=149">Igros Moshe Even Haezer 4, Ch. 4</a> (regarding
 	 * <em>tzais</em> for <em>krias Shema</em>). It is also mentioned in Rabbi Heber's <a href=
-	 * "https://hebrewbooks.org/53000">Shaarei Zmanim</a> on in
+	 * "https://hebrewbooks.org/53000">Shaarei Zmanim</a> in
 	 * <a href="https://hebrewbooks.org/pdfpager.aspx?req=53055&pgnum=101">chapter 10 (page 87)</a> and
 	 * <a href="https://hebrewbooks.org/pdfpager.aspx?req=53055&pgnum=122">chapter 12 (page 108)</a>. Also see the
 	 * time of 45 minutes in <a href="https://en.wikipedia.org/wiki/Simcha_Bunim_Cohen">Rabbi Simcha Bunim Cohen's</a> <a
 	 * href="https://www.worldcat.org/oclc/179728985">The radiance of Shabbos</a> as the earliest <em>zman</em> for New York.
 	 * This <em>zman</em> is also listed in the <a href="https://hebrewbooks.org/pdfpager.aspx?req=1927&pgnum=90">Divrei
 	 * Shalom Vol. III, chapter 75</a>, and <a href="https://hebrewbooks.org/pdfpager.aspx?req=892&pgnum=431">Bais Av"i
-	 * Vol. III, chapter 117</a>. This <em>zman</em> is also listed in the Divrei Shalom etc. chapter 177. Since this
+	 * Vol. III, chapter 117</a>. It is also listed in the Divrei Shalom chapter 177. Since this
 	 * <em>zman</em> depends on the level of light, Rabbi Yaakov Shakow presented this degree-based calculation to Rabbi
 	 * <a href="https://en.wikipedia.org/wiki/Shmuel_Kamenetsky">Rabbi Shmuel Kamenetsky</a> who agreed to it.
 	 * @todo add hyperlinks to source of Divrei Shalom once it is located.
@@ -2802,7 +2802,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * >Rambam</a>'s opinion is 2/5 of an hour (24 minutes) for a total of 120* minutes based on the opinion of <em>Ula</em> who
 	 * calculated <em>tzais</em> as 5 mil after {@link #getSunsetBasedOnElevationSetting()} (depends on the {@link #isUseElevation()}
 	 * setting). A similar calculation {@link #getTzais26Degrees()} uses degree-based calculations based on this 120 minute
-	 * calculation Since the <em>zman</em> is extremely late and at a point that is long past the 18° point where the darkest point
+	 * calculation. Since the <em>zman</em> is extremely late and at a point that is long past the 18° point where the darkest point
 	 * is reached, it should only be used <em>lechumra</em>, such as delaying the start of nighttime <em>mitzvos</em>.
 	 * 
 	 * @deprecated This method should be used <em>lechumra</em> only since it returns a very late time, and if used
@@ -2846,14 +2846,14 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 
 	/**
 	 * This calculates the time of <em>tzais</em> at the point when the sun is 16.1° below the horizon. This is
-	 * the sun's dip below the horizon 72 minutes after sunset according Rabbeinu Tam's calculation of <em>tzais</em>
+	 * the sun's dip below the horizon 72 minutes after sunset according to Rabbeinu Tam's calculation of <em>tzais</em>
 	 * <a href=
 	 * "https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox / equilux</a> in
 	 * Jerusalem. The question of equinox VS equilux is complex, with Rabbi Meir Posen in the <a href=
 	 * "https://www.worldcat.org/oclc/956316270">Ohr Meir</a> of the opinion that the equilux should be used. See
 	 * Yisrael Vehazmanim vol I, 34:1:4. Rabbi Yedidya Manet in his <a href=
 	 * "https://www.nli.org.il/en/books/NNL_ALEPH002542826/NLI">Zmanei HaHalacha Lema'aseh</a> (4th edition part 2, pages
-	 * and 22 and 24) and Rabbi Yonah Mertzbuch (in a letter published by Rabbi Manet) are of the opinion that the
+	 * 22 and 24) and Rabbi Yonah Mertzbuch (in a letter published by Rabbi Manet) are of the opinion that the
 	 * astronomical equinox should be used. The difference adds up to about 9 seconds, too trivial to make much of a
 	 * difference. For information on how this is calculated see the comments on {@link #getAlos16Point1Degrees()}.
 	 * 
@@ -2970,7 +2970,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * Returns the latest time of <em>Kidush Levana</em> according to the <a
 	 * href="https://en.wikipedia.org/wiki/Yaakov_ben_Moshe_Levi_Moelin">Maharil's</a> opinion that it is calculated as
 	 * halfway between <em>molad</em> and <em>molad</em>. This adds half the 29 days, 12 hours and 793 chalakim time
-	 * between <em>molad</em> and <em>molad</em> (14 days, 18 hours, 22 minutes and 666 milliseconds) to the month's <em>molad</em>.
+	 * between <em>molad</em> and <em>molad</em> (14 days, 18 hours, 22 minutes, 1 second and 666 milliseconds) to the month's <em>molad</em>.
 	 * If the time of <em>sof zman Kiddush Levana</em> occurs during the day (between the <em>alos</em> and <em>tzais</em> passed in
 	 * as parameters), it returns the <em>alos</em> passed in. If a {@code null} <em>alos</em> or <em>tzais</em> are passed to
 	 * this method, the non-daytime adjusted time will be returned.
@@ -3042,7 +3042,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * Returns the latest time of Kiddush Levana according to the <a
 	 * href="https://en.wikipedia.org/wiki/Yaakov_ben_Moshe_Levi_Moelin">Maharil's</a> opinion that it is calculated as
 	 * halfway between <em>molad</em> and <em>molad</em>. This adds half the 29 days, 12 hours and 793 chalakim time between
-	 * <em>molad</em> and <em>molad</em> (14 days, 18 hours, 22 minutes and 666 milliseconds) to the month's <em>molad</em>.
+	 * <em>molad</em> and <em>molad</em> (14 days, 18 hours, 22 minutes, 1 second and 666 milliseconds) to the month's <em>molad</em>.
 	 * The <em>sof zman Kiddush Levana</em> will be returned even if it occurs during the day. To limit the time to between
 	 * <em>tzais</em> and <em>alos</em>, see {@link #getSofZmanKidushLevanaBetweenMoldos(Instant, Instant)}.
 	 * 
@@ -3060,7 +3060,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * Returns the latest time of <em>Kiddush Levana</em> calculated as 15 days after the <em>molad</em>. This is the
 	 * opinion brought down in the Shulchan Aruch (Orach Chaim 426). It should be noted that some opinions hold that the
 	 * <a href="https://en.wikipedia.org/wiki/Moses_Isserles">Rema</a> who brings down the opinion of the <a
-	 * href="https://en.wikipedia.org/wiki/Yaakov_ben_Moshe_Levi_Moelin">Maharil's</a> of calculating
+	 * href="https://en.wikipedia.org/wiki/Yaakov_ben_Moshe_Levi_Moelin">Maharil's</a> way of calculating
 	 * {@link #getSofZmanKidushLevanaBetweenMoldos(Instant, Instant) halfway between <em>molad</em> and <em>molad</em>} is of
 	 * the opinion that the Mechaber agrees to his opinion. Also see the Aruch Hashulchan. For additional details on the subject,
 	 * see Rabbi Dovid Heber's very detailed write-up in <em>Siman Daled</em> (chapter 4) of <a href=
@@ -3097,7 +3097,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * Returns the latest time of <em>Kiddush Levana</em> calculated as 15 days after the molad. This is the opinion of
 	 * the Shulchan Aruch (Orach Chaim 426). It should be noted that some opinions hold that the
 	 * <a href="https://en.wikipedia.org/wiki/Moses_Isserles">Rema</a> who brings down the opinion of the <a
-	 * href="https://en.wikipedia.org/wiki/Yaakov_ben_Moshe_Levi_Moelin">Maharil's</a> of calculating
+	 * href="https://en.wikipedia.org/wiki/Yaakov_ben_Moshe_Levi_Moelin">Maharil's</a> way of calculating
 	 * {@link #getSofZmanKidushLevanaBetweenMoldos(Instant, Instant) halfway between <em>molad</em> and <em>molad</em>} is of
 	 * the opinion that the Mechaber agrees to his opinion. Also see the Aruch Hashulchan. For additional details on the subject,
 	 * See Rabbi Dovid Heber's very detailed write-up in Siman Daled (chapter 4) of <a href="https://hebrewbooks.org/53000">Shaarei
@@ -3244,7 +3244,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * days after the <em>molad</em>. The time will be returned even if it occurs during the day when <em>Kiddush Levana</em>
 	 * can't be recited. Use {@link #getTchilasZmanKidushLevana7Days(Instant, Instant)} if you want to limit the time to night hours.
 	 * 
-	 * @return the Instant representing the moment 7 days after the molad regardless of it is day or night. If the <em>zman</em>
+	 * @return the Instant representing the moment 7 days after the molad regardless of whether it is day or night. If the <em>zman</em>
 	 *         will not occur on this day, a {@code null} will be returned.
 	 * @see #getTchilasZmanKidushLevana7Days(Instant, Instant)
 	 * @see JewishCalendar#getTchilasZmanKidushLevana7Days()
@@ -3452,7 +3452,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * Returns the <a href="https://en.wikipedia.org/wiki/Shneur_Zalman_of_Liadi">Baal Hatanya</a>'s <em>alos</em> (dawn) calculated
 	 * as the time when the sun is 16.9° below the eastern {@link AstronomicalCalendar#GEOMETRIC_ZENITH geometric horizon} before
 	 * {@link #getSunrise()}. It is based on the calculation that the time between dawn and <em>netz amiti</em> (sunrise) is 72
-	 * minutes, the time that is takes to walk 4 mil at 18 minutes a mil (<a href="https://en.wikipedia.org/wiki/Maimonides"
+	 * minutes, the time that it takes to walk 4 mil at 18 minutes a mil (<a href="https://en.wikipedia.org/wiki/Maimonides"
 	 * >Rambam</a> and others). The sun's position at 72 minutes before {@link #getSunriseBaalHatanya <em>netz amiti</em> (sunrise)}
 	 * in Jerusalem <a href="https://kosherjava.com/2022/01/12/equinox-vs-equilux-zmanim-calculations/">around the equinox /
 	 * equilux</a> is 16.9° below {@link AstronomicalCalendar#GEOMETRIC_ZENITH}.
@@ -3606,7 +3606,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * "https://www.chabad.org/library/article_cdo/aid/3209349/jewish/About-Our-Zmanim-Calculations.htm">About Our <em>Zmanim</em>
 	 * Calculations @ Chabad.org</a> that is based on {@link #getSunsetBaalHatanya() <em>shkiah amitis</em> as 1.583° below the
 	 * horizon} calculated around the equinox / equilux that computes 3.516 minutes after sunset. To this, 18 minutes of 3/4 of a
-	 * 24-minute mil and two minutes for <em>bain hashmashos</em> of Rav Yosi is added. This calculation computes the sun being
+	 * 24-minute mil and two minutes for <em>bain hashmashos</em> of Rav Yosi are added. This calculation computes the sun being
 	 * 5.83° below the horizon (very close to the slightly later {@link #getTzaisGeonim5Point95Degrees()} that was calculated based
 	 * on 4 fixed minutes) and it is rounded up to 6°.
 	 * 
@@ -3849,9 +3849,9 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	/**
 	 * 
 	 * A method for calculating <em>samuch lemincha ketana</em>, / near <em>mincha ketana</em> time that is half an hour before
-	 * {@link #getMinchaKetanaGRA()} or is 9 * <em>shaos zmaniyos</em> (solar hours) after the start of the day, calculated based
-	 * on a day from   and ending  a day starting at {@link #getMinchaGedola16Point1Degrees() <em>alos</em> 16.1°} and ending
-	 * at {@link #getTzais72Minutes() <em>tzais</em> 16.1°}. This is the time that eating or other activity can't begin prior to
+	 * {@link #getMinchaKetana16Point1Degrees()} or is 9 * <em>shaos zmaniyos</em> (solar hours) after the start of the day, calculated based
+	 * on a day starting at {@link #getAlos16Point1Degrees() <em>alos</em> 16.1°} and ending
+	 * at {@link #getTzais16Point1Degrees() <em>tzais</em> 16.1°}. This is the time that eating or other activity can't begin prior to
 	 * praying <em>mincha</em>.  The calculation used is 9 * {@link #getShaahZmanis16Point1Degrees()} after {@link
 	 * #getAlos16Point1Degrees() <em>alos</em> 16.1°}. See the <a href=
 	 * "https://hebrewbooks.org/pdfpager.aspx?req=60387&st=&pgnum=294">Mechaber and Mishna Berurah 232</a> and <a href=
@@ -3870,8 +3870,8 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	
 	/**
 	 * A method for calculating <em>samuch lemincha ketana</em>, / near <em>mincha ketana</em> time that is half an hour before
-	 * {@link #getMinchaKetanaGRA()} or is 9 * <em>shaos zmaniyos</em> (solar hours) after the start of the day, calculated based
-	 * on a day from   and ending  a day starting at {@link #getAlos72Minutes() <em>alos</em> 72 minutes} and ending at {@link
+	 * {@link #getMinchaKetana72Minutes()} or is 9 * <em>shaos zmaniyos</em> (solar hours) after the start of the day, calculated based
+	 * on a day starting at {@link #getAlos72Minutes() <em>alos</em> 72 minutes} and ending at {@link
 	 * #getTzais72Minutes() <em>tzais</em> 72 minutes}. This is the time that eating or other activity can't begin prior to praying
 	 * <em>mincha</em>. The calculation used is 9 * {@link #getShaahZmanis72Minutes()} after {@link #getAlos72Minutes() <em>alos</em>
 	 * 72 minutes}. See the <a href="https://hebrewbooks.org/pdfpager.aspx?req=60387&st=&pgnum=294">Mechaber and Mishna Berurah
@@ -4001,7 +4001,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 	 * <p> It should be noted that in the <span>מועדים וזמנים</span> linked above that was published in 1961, Rav Moshe
 	 * Sternbuch mentions that [<span>ולתפלה, היום מתהלק, עד י״ב שעות שחרית,  ומאז מנחה, ומעריב מתפלל סמוך ללילה כרבי יהודה כנל״ד ...</span>].
 	 * This comment (in () in the original, and [] in the new edition published in 2023) was not brought down in the
-	 * <span>תשובות והנהגות</span> vol. 1 that was published in 1977 nor in vol. 5. published in 2009. His grandson Rav Yonah Sternbuch
+	 * <span>תשובות והנהגות</span> vol. 1 that was published in 1977 nor in vol. 5 published in 2009. His grandson Rav Yonah Sternbuch
 	 * confirmed that it is not a retraction. The Moadim Uzmanim lists the end of Shacharis as 12 hours after the start of the day
 	 * (either {@link #getChatzosHalayla()}  in the Polar summer, or {@link #getChatzosHayom()} in the Polar winter). At this point
 	 * the time for <em>mincha</em> starts. The time for <em>maariv</em> in this opinion starts at {@link
