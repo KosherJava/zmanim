@@ -24,12 +24,15 @@ import java.time.ZonedDateTime;
  * instance along with the corresponding Jewish date. This class can use the standard Java Date and Calendar
  * classes for setting and maintaining the dates, but it does not subclass these classes or use them internally
  * in any calculations. This class also does not have a concept of a time (which the Date class does). Please
- * note that the calendar does not currently support dates prior to 1/1/1 Gregorian. Also keep in mind that the
- * Gregorian calendar started on October 15, 1582, so any calculations prior to that are suspect (at least from
- * a Gregorian perspective). While 1/1/1 Gregorian and forward are technically supported, any calculations prior to <a
+ * note that the calendar does not support dates prior to 1 Tishrei of the Jewish year 1 (September 7, 3761 BCE). Also keep in
+ * mind that the Gregorian calendar started on October 15, 1582. Any Gregorian date prior to that is in the <a
+ * href="https://en.wikipedia.org/wiki/Proleptic_Gregorian_calendar">proleptic Gregorian calendar</a> that {@link LocalDate}
+ * uses, and not in the Julian calendar that historical dates are usually given in. For example, historical (Julian)
+ * dates around 500 BCE are about 5 days later than the date in this class. {@link LocalDate} also has a year 0, so 1 BCE is year 0 and 500 BCE
+ * is year -499. Any calculations prior to <a
  * href="http://en.wikipedia.org/wiki/Hillel_II">Hillel II's (Hakatan's</a>) calendar (4119 in the Jewish Calendar / 359
  * CE Julian as recorded by <a href="http://en.wikipedia.org/wiki/Hai_Gaon">Rav Hai Gaon</a>) would be just an
- * approximation.
+ * approximation, since <em>Rosh Chodesh</em> and leap years were set by <em>Beis Din</em> and not by a fixed calculation.
  *
  * This open source Java code was written by <a href="https://www.linkedin.com/in/avromf/">Avrom Finkelstein</a> from his C++
  * code. It was refactored to fit the KosherJava Zmanim API with simplification of the code, enhancements and some bug
@@ -142,6 +145,9 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
 	 * Day 1 is January 1, 0001 of the Gregorian calendar
 	 */
 	private static final int JEWISH_EPOCH = -1373429;
+
+	/** The absolute date of 1 Tishrei of the Jewish year 1 (September 7, 3761 BCE), the first date that is supported. */
+	private static final int FIRST_ABS_DATE = JEWISH_EPOCH + 2;
 
 	/** The number  of <em>chalakim</em> (18) in a minute.*/
 	private static final int CHALAKIM_PER_MINUTE = 18;
@@ -489,14 +495,26 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
     }
 
     /**
+     * Validates that an absolute date is not before 1 Tishrei of the Jewish year 1, the first date that is supported.
+     *
+     * @param absDate the absolute date to validate
+     * @throws IllegalArgumentException if the date is before 1 Tishrei of the year 1
+     */
+    private static void validateAbsDate(int absDate) {
+        if (absDate < FIRST_ABS_DATE) {
+            throw new IllegalArgumentException("Dates before 1 Tishrei of the Jewish year 1 are not supported");
+        }
+    }
+
+    /**
      * Validates the components of a Jewish date for validity. It will throw an {@link IllegalArgumentException} if the Jewish
-     * date is earlier than 18 Teves, 3761 (1/1/1 Gregorian), a month &lt; 1 or &gt; 12 (or 13 on a {@link #isJewishLeapYear(int)
+     * date is earlier than 1 Tishrei of the year 1, a month &lt; 1 or &gt; 12 (or 13 on a {@link #isJewishLeapYear(int)
      * leap year}), the day of month is &lt; 1 or &gt; 30, an hour &lt; 0 or &gt; 23, a minute &lt; 0 or &gt; 59 or
      * <em>chalakim</em> &lt; 0 or &gt; 17. For larger a larger number of <em>chalakim</em> such as 793 (TaShTzaG) break the
      * <em>chalakim</em> into minutes (18 <em>chalakim</em> per minutes, so it would be 44 minutes and 1 <em>chelek</em> in the
      * case of 793 / <em>TaShTzaG</em>).
      *
-     * @param year the Jewish year to validate. It will reject any year &lt;= 3761 (lower than the year 1 Gregorian).
+     * @param year the Jewish year to validate. It will reject any year &lt; 1.
      * @param month the Jewish month to validate. It will reject a month &lt; 1 or &gt; 12 (or 13 on a leap year) .
      * @param dayOfMonth the day of the Jewish month to validate. It will reject any value &lt; 1 or &gt; 30 TODO: check calling
      *         methods to see if there is any reason that the class can validate that 30 is invalid for some months.
@@ -506,13 +524,17 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
      *         &gt; 17. For larger numbers such as 793 (<em>TaShTzaG</em>) break the <em>chalakim</em> into minutes (18
      *         <em>chalakim</em> per minutes, so it would be 44  minutes and 1 <em>chelek</em> in the case of 793 / <em>TaShTzaG</em>)
      *
-     * @throws IllegalArgumentException if a Jewish date earlier than 18 Teves, 3761 (1/1/1 Gregorian), a month &lt; 1 or &gt; 12 (or
+     * @throws IllegalArgumentException if a Jewish date earlier than 1 Tishrei of the year 1, a month &lt; 1 or &gt; 12 (or
      *         13 on a leap year), the day of month is &lt; 1 or &gt; 30, an hour &lt; 0 or &gt; 23, a minute &lt; 0 or &gt; 59 or
      *         <em>chalakim</em> &lt; 0 or &gt; 17. For larger a larger number of <em>chalakim</em> such as 793 (<em>TaShTzaG</em>)
      *         break the <em>chalakim</em> into minutes (18 <em>chalakim</em> per minutes, so it would be 44 minutes and 1
      *         <em>chelek</em> in the case of 793 (<em>TaShTzaG</em>).
      */
     private static void validateJewishDate(int year, int month, int dayOfMonth, int hours, int minutes, int chalakim) {
+        if (year < 1) {
+            throw new IllegalArgumentException("A Jewish date earlier than 1 Tishrei of the year 1 can't be set. " + year + ", "
+                    + month + ", " + dayOfMonth + " is invalid.");
+        }
         if (month < NISSAN || month > getLastMonthOfJewishYear(year)) {
             throw new IllegalArgumentException("The Jewish month has to be between 1 and 12 (or 13 on a leap year). "
                     + month + " is invalid for the year " + year + ".");
@@ -524,14 +546,6 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
             throw new IllegalArgumentException(
                     "The Jewish day of month can't be < 1 or > " + monthLength +
                             " for the month index " + monthName + ", day  " + dayOfMonth + " is invalid.");
-        }
-        // reject dates prior to 18 Teves, 3761 (1/1/1 AD). This restriction can be relaxed if the date coding is
-        // changed/corrected
-        if ((year < 3761) || (year == 3761 && (month >= TISHREI && month < TEVES))
-                || (year == 3761 && month == TEVES && dayOfMonth < 18)) {
-            throw new IllegalArgumentException(
-                    "A Jewish date earlier than 18 Teves, 3761 (1/1/1 Gregorian) can't be set. " + year + ", " + month
-                            + ", " + dayOfMonth + " is invalid.");
         }
         if (hours < 0 || hours > 23) {
             throw new IllegalArgumentException("Hours < 0 or > 23 can't be set. " + hours + " is invalid.");
@@ -856,13 +870,12 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
      * Sets the date based on a {@link LocalDate} object. Modifies the Jewish date as well.
      *
      * @param localDate the <code>LocalDate</code> to set the calendar to
-     * @throws IllegalArgumentException if the date would fall prior to the year 1 AD
+     * @throws IllegalArgumentException if the date is before 1 Tishrei of the Jewish year 1 (September 7, 3761 BCE, year -3760
+     *         of a {@link LocalDate}, in the proleptic Gregorian calendar)
      */
     public void setGregorianDate(LocalDate localDate) {
         int absDate = gregorianDateToAbsDate(localDate);
-        if (absDate <= 0) {
-            throw new IllegalArgumentException("Dates in the BC era are not supported");
-        }
+        validateAbsDate(absDate);
         setAbsDate(absDate); // convert to Jewish date
     }
 
@@ -875,7 +888,7 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
      *         confusion.
      * @param dayOfMonth the Jewish day of month. valid values are 1-30. If the day of month is set to 30 for a month that only
      *         has 29 days, the day will be set as 29.
-     * @throws IllegalArgumentException if a Jewish date earlier than 18 Teves, 3761 (1/1/1 Gregorian), a month &lt; 1 or &gt; 12
+     * @throws IllegalArgumentException if a Jewish date earlier than 1 Tishrei of the year 1, a month &lt; 1 or &gt; 12
      *         (or 13 on a leap year) or the day of month is &lt; 1 or &gt; 30 is passed in
      */
     public void setJewishDate(int year, int month, int dayOfMonth) {
@@ -896,7 +909,7 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
      * @param chalakim the <em>chalakim</em> / parts. Used for <em>molad</em> calculations. The <em>chalakim</em> should not exceed
      *         17. Minutes should be used for larger numbers.
      *
-     * @throws IllegalArgumentException if a Jewish date earlier than 18 Teves, 3761 (1/1/1 Gregorian), a month &lt; 1 or &gt; 12 (or
+     * @throws IllegalArgumentException if a Jewish date earlier than 1 Tishrei of the year 1, a month &lt; 1 or &gt; 12 (or
      *         13 on a leap year), the day of month is &lt; 1 or &gt; 30, an hour &lt; 0 or &gt; 23, a minute &lt; 0 &gt; 59 or
      *         <em>chalakim</em> &lt; 0 &gt; 17. For larger a larger number of <em>chalakim</em> such as 793 (<em>TaShTzaG</em>)
      *         break the <em>chalakim</em> into minutes (18 <em>chalakim</em> per minutes, so it would be 44 minutes and 1
@@ -915,7 +928,8 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
 
         gregorianAbsDate = jewishDateToAbsDate(jewishYear, jewishMonth, jewishDay); // reset Gregorian date
 
-        dayOfWeek = Math.abs(gregorianAbsDate % 7) + 1; // reset day of week
+        // reset day of week, with floorMod so that a date before January 1, 0001 gets the right day
+        dayOfWeek = Math.floorMod(gregorianAbsDate, 7) + 1;
     }
 
     /**
@@ -977,6 +991,7 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
     /**
      * Subtracts the number of days passed in from the currently set date.
      * @param days the number of days to subtract.
+     * @throws IllegalArgumentException if days &lt; 1, or if the date would be before 1 Tishrei of the Jewish year 1
      * @see plusDays(int)
      */
     public void minusDays(int days){
@@ -984,11 +999,8 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
             throw new IllegalArgumentException("The number of days to subtract must be greater than zero.");
         }
         int absDate = getAbsDate() - days;
-        if (absDate <= 0) {
-            throw new IllegalArgumentException("Dates in the BC era are not supported");
-        }
+        validateAbsDate(absDate);
         setAbsDate(absDate);
-
     }
 
     /**
