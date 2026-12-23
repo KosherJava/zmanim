@@ -1,3 +1,21 @@
+## [Unreleased](https://github.com/KosherJava/zmanim/compare/3.1.0...master)
+  * `JewishDate`: [Convert between Jewish and Gregorian dates in constant time](https://github.com/KosherJava/zmanim/commit/078a634) with Ben Joffe's [fast Hebrew date algorithm](https://www.benjoffe.com/fast-hebrew-date), instead of searching for the year and month. Results are identical (verified for every date from 0001-01-01 to 9999-12-31). `new JewishDate(LocalDate)` is about 23 times faster, `plusDays()` about 17 times faster and `new JewishCalendar(LocalDate)` about 6 times faster.
+  * `JewishCalendar`: [Add `PURIM_MESHULASH`](https://github.com/KosherJava/zmanim/commit/1313508) and `isPurimMeshulash()` for the Sunday 16 Adar (Adar II in a leap year) after Shushan Purim falls on Shabbos. `isPurim()` stays `false` that day.
+    * `HebrewDateFormatter`: Adds the names of Purim Meshulash, Yom Kippur Katan and BeHaB to the holiday lists, and `formatYomTov()` returns an empty string instead of throwing when a list set with `setTransliteratedHolidayList()` is too short.
+    * `TefilaRules`: [Tachanun is not recited on Purim Meshulash in a mukaf choma](https://github.com/KosherJava/zmanim/commit/56cabd2).
+  * `ZmanimCalendar`: [`getCandleLighting()` returns plag hamincha GRA](https://github.com/KosherJava/zmanim/commit/806f681) instead of `null` when candle lighting would be before it (very short winter days). The new protected `getPlagHaminchaGRAIfBeforePlagHaminchaGRA()` and `nullIfAfterSunset()` helpers were moved here from `ComprehensiveZmanimCalendar`.
+  * `ComprehensiveZmanimCalendar`: [`getBainHashmashosYereim18Minutes()`, `getBainHashmashosYereim16Point875Minutes()` and `getBainHashmashosYereim13Point5Minutes()` return plag hamincha GRA](https://github.com/KosherJava/zmanim/commit/7f6f930) instead of `null` when the result is before it.
+  * `SPACalculator`: [Return `NaN` instead of searching for hours](https://github.com/KosherJava/zmanim/commit/f247780) when the target zenith is `NaN`.
+  * `ZmanimFormatter`
+    * [Escape text in `toXML()` / `toJSON()`](https://github.com/KosherJava/zmanim/commit/42ed1a1) (also `GeoLocation.toXML()` and `Zman.toXML()`), so location names with characters such as `&`, `<` or `"` produce valid output.
+    * [`formatXSDDurationTime()` writes negative durations as a valid `xsd:duration`](https://github.com/KosherJava/zmanim/commit/8599846).
+    * [`formatInstant()` formats in the `ZoneId` passed in](https://github.com/KosherJava/zmanim/commit/e3dd7dd).
+    * [`setTimeFormat()` doesn't change the format when the value is invalid](https://github.com/KosherJava/zmanim/commit/6a18915).
+    * [Don't crash on Android before 12 (API 31)](https://github.com/KosherJava/zmanim/commit/5045154): use `Duration.getSeconds()` instead of `Duration.toSeconds()`, which was added in Java 9.
+  * `HebrewDateFormatter`: [`formatHebrewNumber()` formats numbers up to 999,999](https://github.com/KosherJava/zmanim/commit/5f499b1), so Jewish years of 10,000 or more (Gregorian 6240 on) can be formatted in Hebrew.
+  * Documentation fixes and clarifications ([zmanim calendars](https://github.com/KosherJava/zmanim/commit/ea6a075), [Rav Moshe's local mean time chatzos](https://github.com/KosherJava/zmanim/commit/83102d5), [`Math.fma` speed on Android in the SPACalculator](https://github.com/KosherJava/zmanim/commit/44d27a8)).
+  * The README lists the new [Kosher.Zmanim.NET](https://github.com/Elyahu41/Kosher.Zmanim.NET) port.
+
 ## [3.1.0](https://github.com/KosherJava/zmanim/compare/3.0.0...3.1.0)  (2026-11-02)
   * `GeoLocation` Adds support for [eastern and western horizon elevation for sunrise and sunset](https://github.com/KosherJava/zmanim/commit/cb2b1835ae875c5fb2fbd3b35ae18f523ab93bfe).
   * [Significant rewrite of the SPACalculator](https://github.com/KosherJava/zmanim/commit/7cab372113391de800acaa73a12bb2f0e410c762) to more closely match other implementations, while boosting performance.
