@@ -46,8 +46,15 @@ The library is released under the [LGPL 2.1 license](https://kosherjava.com/2011
 
 Ports to Other Languages
 ------------------------
-The KosherJava Zmanim API has been ported to:
-* .NET - https://github.com/Elyahu41/Kosher.Zmanim.NET (the original out of date port can be seen at https://github.com/Yitzchok/Zmanim)
+The KosherJava Zmanim API has been ported to the following languages.
+#### Up To Date with KosherJava 3.1.0
+* .NET - https://github.com/Elyahu41/Kosher.Zmanim.NET ✅
+* JavaScript / TypeScript - https://github.com/BehindTheMath/KosherZmanim ✅
+* PHP - https://github.com/zachweix/PhpZmanim/ ✅
+* Rust - https://github.com/dickermoshe/rust-zmanim-project ✅
+* Swift - https://github.com/Elyahu41/KosherSwift ✅
+
+#### Not Yet Known to Be Up to Date
 * C - https://github.com/yparitcher/libzmanim
 * Dart / Flutter - https://github.com/yakir8/kosher_dart
 * Go - https://github.com/vlipovetskii/go-zmanim
@@ -55,19 +62,17 @@ The KosherJava Zmanim API has been ported to:
 * Kotlin - https://github.com/elfifo4/KosherKotlin / [Maven Central](https://central.sonatype.com/artifact/io.github.elfifo4/kosherkotlin) (an up-to-date fork of [Sternbach-Software's port](https://github.com/Sternbach-Software/KosherKotlin)).
 * Monkey C - https://github.com/5E7EN/Garmin-ZmanIQ/tree/rebuild-zmaniq/source/utils/zmanim
 * Objective-C - https://github.com/MosheBerman/KosherCocoa
-* PHP - https://github.com/zachweix/PhpZmanim/
 * Python - https://github.com/pinnymz/python-zmanim & https://pypi.org/project/zmanim/
 * Ruby - https://github.com/pinnymz/ruby-zmanim
-* Rust - https://github.com/dickermoshe/rust-zmanim-project & https://github.com/YSCohen/rust-zmanim
+* Rust https://github.com/YSCohen/rust-zmanim
 * Scala - https://github.com/nafg/jewish-date
 * SQL - https://github.com/BehindTheMath/zmanim-sql (alpha quality).
-* Swift - https://github.com/Elyahu41/KosherSwift & https://github.com/DanielSmith1239/KosherSwift
-* TypeScript - https://github.com/BehindTheMath/KosherZmanim
+* Swift - https://github.com/DanielSmith1239/KosherSwift
 * VB6/VBA (Visual Basic) - https://github.com/diaphone1/vbzmanim
 
-ZmanCode Desktop App
+ZmanCode Windows App
 ------------------------
-The .NET port was used to create a desktop app that is available at https://github.com/NykUser/MyZman.
+The .NET port was used to create a Windows store app [Zmanim Tray Widget](https://apps.microsoft.com/detail/9pjz9vhm55l7) that is unobtrusive and is readily accessible when needed.
 
 Disclaimer:
 -----------
