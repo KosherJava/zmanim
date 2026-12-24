@@ -643,7 +643,7 @@ public class ComprehensiveZmanimCalendar extends ZmanimCalendar {
 
 	/**
 	 * {@summary This method returns <em>plag hamincha</em> according to the Magen Avraham with the day starting at {@link
-	 * #getAlos120Minutes()}. It should be used <em>lechumra</em> only. This is calculated as 10.75 * {@link
+	 * #getAlos120Minutes()}}. It should be used <em>lechumra</em> only. This is calculated as 10.75 * {@link
 	 * #getShaahZmanis120Minutes()} after {@link #getAlos120Minutes()}. Since the <em>zman</em> is based on an extremely early
 	 * <em>alos</em> and a very late <em>tzais</em>, it returns a very late time (often after <em>shkiah</em> and can result in
 	 * <em>chillul Shabbos</em> etc.) and should only be used <em>lechumra</em>.
