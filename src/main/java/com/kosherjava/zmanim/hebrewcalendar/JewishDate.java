@@ -418,12 +418,19 @@ public class JewishDate implements Comparable<JewishDate>, Cloneable {
     private static final int WEEKS_PER_2_16_MONTHS_IN_DAYS = (int) (((long) MONTH_EXCESS_CHALAKIM << 16) / (CHALAKIM_PER_DAY * 7) * 7); // 34769
 
     /**
-     * The months and days (with the absolute date's offsets included) of an epoch shifted back by 423 cycles of
-     * 3,447,360 months and 5,358,031 days, to a year that starts on a Monday with a molad at the start of the day, so the
-     * arithmetic needs no other offsets and stays positive. The day shift is beyond the range of an int, and the
-     * arithmetic wraps.
+     * The months (with the absolute date's offset included) of an epoch shifted back by 423 cycles of 3,447,360 months,
+     * to a year that starts on a Monday with a <em>molad</em> at the start of the day, so the arithmetic needs no other
+     * offsets and stays positive.
+     * @see #SHIFT_D
      */
     private static final int SHIFT_M = 1887378 + 181440 * 19 * 47 * 9; // 1,460,120,658
+
+    /**
+     * The days (with the absolute date's offset included) of the same shifted epoch as {@link #SHIFT_M}, 423 cycles of
+     * 5,358,031 days back. The value is beyond the range of an {@code int}, so it is stored wrapped to an {@code int}, and
+     * the arithmetic that uses it wraps the same way.
+     * @see #SHIFT_M
+     */
     private static final int SHIFT_D = (int) (2933804L + 5358031L * 47 * 9); // 2,269,380,917 wrapped to an int
 
     /** A fixed-point multiplier that turns days into years: 2^40 * 19 * 25920 / (235 * 765433), rounded up. */
