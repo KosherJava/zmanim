@@ -612,6 +612,16 @@ public class ZmanimFormatter {
 		return sb.toString();
 	}
 
+	/**
+	 * Determines whether a method is one of the <em>zmanim</em> serialized by {@link #toXML(AstronomicalCalendar)} and
+	 * {@link #toJSON(AstronomicalCalendar)}. A method is included only if it takes no parameters (there is no way to know
+	 * what value to pass), its name starts with "{@code get}", and it returns an {@link Instant} (a <em>zman</em>) or a
+	 * {@link Duration} (such as a <em>shaah zmanis</em>). The output uses the method name without the "{@code get}" prefix
+	 * as the tag or key name.
+	 * 
+	 * @param method the {@code Method} to check.
+	 * @return {@code true} if the method should be included in the serialization, {@code false} if not.
+	 */
 	private static boolean includeMethod(Method method) {
 		if (method.getParameterTypes().length > 0)
 			return false; // Skip get methods with parameters since we do not know what value to pass
